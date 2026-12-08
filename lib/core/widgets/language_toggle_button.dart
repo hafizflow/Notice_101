@@ -12,11 +12,15 @@ class LanguageToggleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: () => context.setLocale(context.locale.toggled),
-      child: Tooltip(
-        message: 'language.tooltip'.tr(),
-        child: Text('language.toggle'.tr()),
+    // "বাং" / "EN" read aloud is meaningless, so screen readers get the
+    // full action ("Switch to English") instead.
+    final action = 'language.tooltip'.tr();
+    return Tooltip(
+      message: action,
+      excludeFromSemantics: true,
+      child: TextButton(
+        onPressed: () => context.setLocale(context.locale.toggled),
+        child: Text('language.toggle'.tr(), semanticsLabel: action),
       ),
     );
   }

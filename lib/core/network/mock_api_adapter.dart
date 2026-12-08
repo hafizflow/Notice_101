@@ -42,7 +42,10 @@ class MockApiAdapter implements HttpClientAdapter {
   final bool Function() failNextSave;
   final bool Function() forceEmpty;
 
-  List<Map<String, dynamic>>? _notices;
+  /// The seed is loaded once. Caching the Future (not the list) means two
+  /// requests arriving before the first load finishes share one copy, so
+  /// neither can overwrite flags the other already changed.
+  Future<List<Map<String, dynamic>>>? _notices;
 
   static final RegExp _markPath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
@@ -102,16 +105,16 @@ class MockApiAdapter implements HttpClientAdapter {
   @override
   void close({bool force = false}) {}
 
-  Future<List<Map<String, dynamic>>> _ensureSeed() async {
-    final cached = _notices;
-    if (cached != null) return cached;
+  Future<List<Map<String, dynamic>>> _ensureSeed() => _notices ??= _loadSeed();
+
+  Future<List<Map<String, dynamic>>> _loadSeed() async {
     final json = jsonDecode(await loadSeed()) as Map<String, dynamic>;
     final shift = _seedShift(json['seed_reference_date'] as String?);
     final notices = [
       for (final raw in json['notices'] as List<dynamic>)
         _rebase(Map<String, dynamic>.of(raw as Map<String, dynamic>), shift),
     ];
-    return _notices = notices;
+    return notices;
   }
 
   /// Whole days between the seed's reference date and today. Full ISO dates

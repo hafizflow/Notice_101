@@ -110,4 +110,4 @@ final class NoticeRepositoryImplProvider
 }
 
 String _$noticeRepositoryImplHash() =>
-    r'f88b2c5c01ce618cc42bc27eea88ed1320f672c2';
+    r'79b0ec547efed30b4caae35839287e9e24d16cbe';

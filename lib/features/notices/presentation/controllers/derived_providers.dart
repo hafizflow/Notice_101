@@ -31,11 +31,13 @@ int unreadCount(Ref ref) {
 }
 
 /// Categories present in the loaded notices, in a fixed order, for the
-/// category chips.
+/// category chips. The selected category always stays, even if a refresh
+/// removed its last notice, so its chip is still there to deselect.
 @riverpod
 List<NoticeCategory> presentCategories(Ref ref) {
   final notices = ref.watch(noticesControllerProvider).value ?? const [];
-  final present = {for (final n in notices) n.category};
+  final selected = ref.watch(noticeFilterProvider).category;
+  final present = {for (final n in notices) n.category, ?selected};
   return [
     for (final c in NoticeCategory.values)
       if (present.contains(c)) c,

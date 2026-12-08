@@ -9,10 +9,15 @@ import 'package:notice_101/features/notices/domain/notice_failure.dart';
 import 'package:notice_101/features/notices/domain/notice_repository.dart';
 
 class NoticeRepositoryImpl implements NoticeRepository {
-  NoticeRepositoryImpl(this._remote, this._store);
+  NoticeRepositoryImpl(this._remote, this._store, {DateTime Function()? now})
+    : _now = now ?? DateTime.now;
 
   final NoticeRemoteDataSource _remote;
   final ReadStateStore _store;
+
+  /// Fallback "server time" if the response's is unreadable (injectable
+  /// for tests, wired to the app Clock).
+  final DateTime Function() _now;
 
   /// Ids from the last fetch. `markAllRead()` takes no ids (the endpoint
   /// is global), but local storage needs to know which ids to remember.
@@ -23,7 +28,7 @@ class NoticeRepositoryImpl implements NoticeRepository {
     () async {
       final response = await _remote.getNotices(unreadOnly: unreadOnly);
       final serverTime =
-          DateTime.tryParse(response.serverTime)?.toLocal() ?? DateTime.now();
+          DateTime.tryParse(response.serverTime)?.toLocal() ?? _now();
       final overrides = _store.readOverrides();
       final notices = [
         for (final dto in response.notices)

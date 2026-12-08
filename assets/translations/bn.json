@@ -22,6 +22,7 @@
   },
   "card": {
     "new": "নতুন",
+    "meta": "{time} · {category}",
     "unreadLabel": "না-পড়া নোটিশ। {title}। {meta}",
     "readLabel": "নোটিশ। {title}। {meta}",
     "expandHint": "নোটিশ খুলুন",

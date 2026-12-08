@@ -1,34 +1,23 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+part 'debug_switches.freezed.dart';
 part 'debug_switches.g.dart';
 
 /// State of the debug switches (shown in the kDebugMode sheet).
-class DebugSwitchesState {
-  const DebugSwitchesState({
-    this.failNextLoad = false,
-    this.failNextSave = false,
-    this.forceEmpty = false,
-  });
+@freezed
+abstract class DebugSwitchesState with _$DebugSwitchesState {
+  const factory DebugSwitchesState({
+    /// The next GET fails once, then the switch turns itself off.
+    @Default(false) bool failNextLoad,
 
-  /// The next GET fails once, then the switch turns itself off.
-  final bool failNextLoad;
+    /// The next POST fails once, then the switch turns itself off.
+    @Default(false) bool failNextSave,
 
-  /// The next POST fails once, then the switch turns itself off.
-  final bool failNextSave;
-
-  /// GET returns `notices: []` until turned off. Replaces the brief's
-  /// "comment out the mock response" so the Empty state needs no code edit.
-  final bool forceEmpty;
-
-  DebugSwitchesState copyWith({
-    bool? failNextLoad,
-    bool? failNextSave,
-    bool? forceEmpty,
-  }) => DebugSwitchesState(
-    failNextLoad: failNextLoad ?? this.failNextLoad,
-    failNextSave: failNextSave ?? this.failNextSave,
-    forceEmpty: forceEmpty ?? this.forceEmpty,
-  );
+    /// GET returns `notices: []` until turned off. Replaces the brief's
+    /// "comment out the mock response" so the Empty state needs no code edit.
+    @Default(false) bool forceEmpty,
+  }) = _DebugSwitchesState;
 }
 
 /// The brief forbids random errors; failures happen only when asked for here.

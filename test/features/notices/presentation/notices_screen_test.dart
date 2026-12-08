@@ -190,6 +190,68 @@ void main() {
     expect(repo.markUnreadCalls, ['a']);
   });
 
+  testWidgets('an ignored swipe shows no "Marked as read" snackbar', (
+    tester,
+  ) async {
+    final repo = sampleRepo()..saveGate = Completer<void>();
+    await pumpNoticeApp(tester, repo);
+
+    await tester.tap(find.text('Mark all read'));
+    await tester.pump();
+    // Mark-all is in flight, so this swipe is ignored by the controller.
+    await tester.drag(find.text('Title c'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Marked as unread'), findsNothing);
+    expect(repo.markUnreadCalls, isEmpty);
+
+    repo.saveGate!.complete();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('mark-all rollback closes an open card that is unread again', (
+    tester,
+  ) async {
+    final repo = sampleRepo()
+      ..saveGate = Completer<void>()
+      ..failNextSave = const ServerFailure(500);
+    await pumpNoticeApp(tester, repo);
+
+    await tester.tap(find.text('Mark all read'));
+    await tester.pump();
+    // While mark-all is in flight 'a' already looks read; open it.
+    await tester.tap(find.text('Title a'));
+    await tester.pump();
+    expect(find.text('Body of a'), findsOneWidget);
+
+    repo.saveGate!.complete();
+    await tester.pumpAndSettle();
+
+    expect(find.text("Couldn't mark all notices as read"), findsOneWidget);
+    expect(find.text('New'), findsNWidgets(2));
+    expect(find.text('Body of a'), findsNothing, reason: 'open => read');
+  });
+
+  testWidgets('a selected category stays selectable after it empties', (
+    tester,
+  ) async {
+    final repo = sampleRepo();
+    await pumpNoticeApp(tester, repo);
+    await tester.tap(find.text('Exams'));
+    await tester.pumpAndSettle();
+
+    repo.serverNotices = [
+      for (final n in repo.serverNotices)
+        if (n.category != NoticeCategory.exams) n,
+    ];
+    await tester.fling(find.text('Title a'), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nothing here'), findsOneWidget);
+    await tester.tap(find.text('Exams'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title b'), findsOneWidget);
+  });
+
   testWidgets('swipe on a read notice marks it unread', (tester) async {
     final repo = sampleRepo();
     await pumpNoticeApp(tester, repo);

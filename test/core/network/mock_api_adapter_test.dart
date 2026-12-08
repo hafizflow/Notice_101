@@ -72,6 +72,15 @@ void main() {
     );
   });
 
+  test('concurrent first requests share one seed (no lost flags)', () async {
+    final results = await Future.wait([
+      dio.get<Map<String, dynamic>>('/notices'),
+      dio.post<Map<String, dynamic>>('/notices/n_001/read'),
+    ]);
+    expect(results.last.statusCode, 200);
+    expect(await getNotices(unread: true), hasLength(5));
+  });
+
   test('unknown route is a 404', () async {
     await expectLater(dio.get<void>('/nothing'), throwsA(isA<DioException>()));
   });

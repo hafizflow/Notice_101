@@ -26,6 +26,9 @@ Future<void> main() async {
         supportedLocales: AppLocales.supported,
         fallbackLocale: AppLocales.en,
         path: AppLocales.translationsPath,
+        // Match the device locale by language only, so bn_BD / en_GB pick
+        // bn.json / en.json instead of falling back to English.
+        useOnlyLangCode: true,
         // EasyLocalization stores the picked language and restores it on start.
         child: const NoticeApp(),
       ),

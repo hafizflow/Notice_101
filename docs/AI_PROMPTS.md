@@ -155,3 +155,19 @@ state in both themes, `test/architecture_test.dart` enforcing the layer rules
 `cupertino_icons`, `flutter_localizations` and `intl`, a failed refresh from an empty list now shows
 the Error view, the CI workflow (also checks generated code is current, which caught a stale
 provider hash), and the full README.
+
+## Prompt 8 — Strict review (2026-12-09)
+
+```
+Act as a strict senior reviewer at 10 Minute School grading this submission.
+Go through every item in docs/PLAN.md and the brief, and mark each one PASS / PARTIAL / FAIL with the file and line as evidence.
+Then list the top 10 issues a reviewer would flag (architecture, state bugs, race conditions, l10n gaps, theme leaks, test gaps), ordered by severity. Fix them, then re-run analyze/format/tests. Commit: "fix: address review findings".
+```
+
+**Produced:** [docs/REVIEW.md](REVIEW.md): 53 audited items (50 PASS, 2 PARTIAL, 1 FAIL: device
+screenshots/recording) with file:line evidence, and 10 fixed issues: swipe feedback when a save is
+ignored, a seed-loading race in the mock, Bangla not picked from `bn_BD` / iOS localizations, a
+stranded category chip, the meta line built outside l10n, mark-all rollback leaving an unread card
+open, filter/debug states without value equality, the repository bypassing the clock, missing
+tests for debug switches and the connectivity interceptor, and the language toggle's
+screen-reader label. 7 new tests.

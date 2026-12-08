@@ -22,6 +22,7 @@
   },
   "card": {
     "new": "New",
+    "meta": "{time} · {category}",
     "unreadLabel": "Unread notice. {title}. {meta}",
     "readLabel": "Notice. {title}. {meta}",
     "expandHint": "Open notice",

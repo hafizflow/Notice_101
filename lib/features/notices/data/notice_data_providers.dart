@@ -1,3 +1,4 @@
+import 'package:notice_101/core/config/clock.dart';
 import 'package:notice_101/core/network/network_providers.dart';
 import 'package:notice_101/core/storage/read_state_store.dart';
 import 'package:notice_101/features/notices/data/notice_remote_data_source.dart';
@@ -17,4 +18,5 @@ NoticeRemoteDataSource noticeRemoteDataSource(Ref ref) =>
 NoticeRepository noticeRepositoryImpl(Ref ref) => NoticeRepositoryImpl(
   ref.watch(noticeRemoteDataSourceProvider),
   ref.watch(readStateStoreProvider),
+  now: ref.watch(clockProvider).now,
 );

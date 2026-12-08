@@ -82,7 +82,18 @@ class NoticeActions {
         ? _controller.markRead(notice.id)
         : _controller.markUnread(notice.id);
 
-    if (offerUndo) {
+    // The controller applies an accepted change synchronously; if the flag
+    // didn't move, the save was ignored (double swipe, mark-all in flight)
+    // and claiming "Marked as read" would be a lie.
+    final applied =
+        _ref
+            .read(noticesControllerProvider)
+            .value
+            ?.where((n) => n.id == notice.id)
+            .firstOrNull
+            ?.isRead ==
+        isRead;
+    if (offerUndo && applied) {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(
@@ -129,6 +140,7 @@ class NoticeActions {
     final messenger = ScaffoldMessenger.of(_context);
     final outcome = await _controller.markAllRead();
     if (outcome is SaveRolledBack) {
+      _collapseIfUnread();
       _showFailure(
         messenger,
         'feedback.markAllReadFailed'.tr(),
@@ -154,6 +166,20 @@ class NoticeActions {
   }
 
   Future<void> onRetryLoad() => _controller.retry();
+
+  /// Keeps the rule "an open card is a read card" after a rollback.
+  void _collapseIfUnread() {
+    final openId = _ref.read(expandedNoticeIdProvider);
+    if (openId == null) return;
+    final open = _ref
+        .read(noticesControllerProvider)
+        .value
+        ?.where((n) => n.id == openId)
+        .firstOrNull;
+    if (open != null && !open.isRead) {
+      _ref.read(expandedNoticeIdProvider.notifier).collapse(openId);
+    }
+  }
 
   void _showFailure(
     ScaffoldMessengerState messenger,

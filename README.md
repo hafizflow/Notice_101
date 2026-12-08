@@ -240,7 +240,7 @@ Each links to the longer reasoning in [docs/PLAN.md](docs/PLAN.md) section 2 whe
 
 ## Testing
 
-`flutter test` runs 104 tests, with no network:
+`flutter test` runs 111 tests, with no network:
 
 | Area | File(s) |
 |---|---|

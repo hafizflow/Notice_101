@@ -171,7 +171,9 @@ class _NoticeTile extends ConsumerWidget {
       ),
       child: NoticeCard(
         notice: notice,
-        meta: '$time · ${notice.category.label}',
+        meta: 'card.meta'.tr(
+          namedArgs: {'time': time, 'category': notice.category.label},
+        ),
         languageCode: language,
         expanded: expanded,
         onTap: () => actions.onNoticeTap(notice),

@@ -41,7 +41,7 @@ final class NoticeFilterProvider
   }
 }
 
-String _$noticeFilterHash() => r'11781c225f46222cde47f7dc18172b1390d25ce0';
+String _$noticeFilterHash() => r'610b5b85f93d5097b80d3a19e8b99c8f2d58c6d6';
 
 abstract class _$NoticeFilter extends $Notifier<NoticeFilterState> {
   NoticeFilterState build();

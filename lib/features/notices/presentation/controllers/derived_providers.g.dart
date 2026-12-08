@@ -103,13 +103,15 @@ final class UnreadCountProvider extends $FunctionalProvider<int, int, int>
 String _$unreadCountHash() => r'bf6c6a97b1a4ce6aecc9eaeb83e0d609c7a83a1e';
 
 /// Categories present in the loaded notices, in a fixed order, for the
-/// category chips.
+/// category chips. The selected category always stays, even if a refresh
+/// removed its last notice, so its chip is still there to deselect.
 
 @ProviderFor(presentCategories)
 final presentCategoriesProvider = PresentCategoriesProvider._();
 
 /// Categories present in the loaded notices, in a fixed order, for the
-/// category chips.
+/// category chips. The selected category always stays, even if a refresh
+/// removed its last notice, so its chip is still there to deselect.
 
 final class PresentCategoriesProvider
     extends
@@ -120,7 +122,8 @@ final class PresentCategoriesProvider
         >
     with $Provider<List<NoticeCategory>> {
   /// Categories present in the loaded notices, in a fixed order, for the
-  /// category chips.
+  /// category chips. The selected category always stays, even if a refresh
+  /// removed its last notice, so its chip is still there to deselect.
   PresentCategoriesProvider._()
     : super(
         from: null,
@@ -155,4 +158,4 @@ final class PresentCategoriesProvider
   }
 }
 
-String _$presentCategoriesHash() => r'54bf58f8f7a81afbc5bf980832b11a3b910c1e03';
+String _$presentCategoriesHash() => r'd5b56f487f24c9c920b996ffcb7a266316409476';
