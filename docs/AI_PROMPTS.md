@@ -171,3 +171,13 @@ stranded category chip, the meta line built outside l10n, mark-all rollback leav
 open, filter/debug states without value equality, the repository bypassing the clock, missing
 tests for debug switches and the connectivity interceptor, and the language toggle's
 screen-reader label. 7 new tests.
+
+## Prompt 9 — Interview prep (2026-12-09)
+
+```
+Walk me through the project file by file, in dependency order. For each file: what it does, why it exists, and one question an interviewer could ask about it with a good answer. Then give me the 10 hardest questions about the optimistic update + rollback flow, the mock adapter, and the layering rules, with answers. Write it to docs/INTERVIEW_NOTES.md and do not commit it.
+```
+
+**Produced:** `docs/INTERVIEW_NOTES.md` (git-ignored, not committed): a 60-second pitch, every file
+in dependency order with what/why/one interview Q&A, the 10 hardest questions on optimistic
+update + rollback, the mock adapter and layering, and likely follow-ups.
