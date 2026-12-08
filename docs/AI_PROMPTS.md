@@ -49,3 +49,31 @@ Run build_runner, analyze, format. Then commit: "chore: scaffold project with th
 riverpod_lint analyzer plugin, light/dark theme with `AppSpacing`/`AppColors`, EN/BN translations,
 relative time + Bangla digits, go_router, SharedPreferences bootstrap, README skeleton, this log,
 and 15 tests.
+
+## Prompt 2a — Follow-up (2026-12-09)
+
+```
+I have to go, can you complete all the phase and complete the project on you own. I will check it in the morning. Now I have to go to sleep. I give you all the access you need. Just complete it and save the project in  Dev/DevFlutter in my computer
+```
+
+**Produced:** the assistant ran Prompts 3–9 below back to back without a review pause, recording
+every judgement call in README "Key decisions" and in the notes here.
+
+## Prompt 3 — Data layer + mock API (2026-12-09)
+
+```
+Phase 2: data layer. Follow CLAUDE.md.
+- assets/mock/notices.json: keep the 5 notices from the brief exactly as given, and add 7 more fictional ones (EN + BN, mix of categories, read/unread, a couple with an optional "link" field for the attachment-chip bonus). Correct any broken Bangla characters left by the PDF copy.
+- domain: Notice (freezed) with LocalizedText title/body, NoticeCategory enum with an unknown fallback, NoticeRepository abstract (fetchNotices({unreadOnly}), markRead(id), markAllRead()), and a sealed NoticeFailure (network, server, unknown).
+- core/network: MockApiAdapter implementing HttpClientAdapter, with all 4 endpoints from the contract, in-memory read flags, configurable delays from AppConfig, and a 404 for unknown ids. ConnectivityInterceptor using connectivity_plus.
+- core/debug: DebugSwitches notifier (failNextLoad, failNextSave, forceEmpty), each one-shot except forceEmpty.
+- core/storage: ReadStateStore (shared_preferences, stores a set of read ids).
+- data: NoticeDto (json_serializable, snake_case), NoticeRemoteDataSource (Dio), NoticeRepositoryImpl (DTO→entity mapping, local read merge, DioException → NoticeFailure mapping, persisting read ids after a successful save). Parse published_at as HH:mm:ss on the server_time date OR ISO-8601.
+- Unit tests: mock adapter endpoints, repository merge, persistence, failure mapping, published_at parsing.
+Run codegen, tests, analyze, format. Log the prompt. Commit: "feat(notices): add mock API, repository and read-state persistence".
+```
+
+**Produced:** 12-notice seed (brief's 5 with fixed Bangla + 7 new, 2 with links), freezed domain,
+sealed failures, `MockApiAdapter` (4 endpoints, one-shot faults, seed date shifting),
+`ConnectivityInterceptor`, `DebugSwitches`, `ReadStateStore` (stores read/unread overrides, per
+PLAN A7, instead of a plain id set), DTOs, repository with merge + failure mapping, and 31 new tests.

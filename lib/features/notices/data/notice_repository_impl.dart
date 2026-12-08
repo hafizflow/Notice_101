@@ -1,0 +1,70 @@
+import 'package:dio/dio.dart';
+
+import 'package:notice_101/core/error/app_exception.dart';
+import 'package:notice_101/core/storage/read_state_store.dart';
+import 'package:notice_101/features/notices/data/notice_mapper.dart';
+import 'package:notice_101/features/notices/data/notice_remote_data_source.dart';
+import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notice_failure.dart';
+import 'package:notice_101/features/notices/domain/notice_repository.dart';
+
+class NoticeRepositoryImpl implements NoticeRepository {
+  NoticeRepositoryImpl(this._remote, this._store);
+
+  final NoticeRemoteDataSource _remote;
+  final ReadStateStore _store;
+
+  /// Ids from the last fetch. `markAllRead()` takes no ids (the endpoint
+  /// is global), but local storage needs to know which ids to remember.
+  Set<String> _knownIds = const {};
+
+  @override
+  Future<List<Notice>> fetchNotices({bool unreadOnly = false}) => _guard(
+    () async {
+      final response = await _remote.getNotices(unreadOnly: unreadOnly);
+      final serverTime =
+          DateTime.tryParse(response.serverTime)?.toLocal() ?? DateTime.now();
+      final overrides = _store.readOverrides();
+      final notices = [
+        for (final dto in response.notices)
+          dto.toEntity(serverTime: serverTime, readOverride: overrides[dto.id]),
+      ];
+      if (!unreadOnly) _knownIds = {for (final n in notices) n.id};
+      // A local "read" can hide an item the server still calls unread.
+      return unreadOnly ? notices.where((n) => !n.isRead).toList() : notices;
+    },
+  );
+
+  @override
+  Future<void> markRead(String id) => _guard(() async {
+    await _remote.markRead(id);
+    // Persist only after the server said yes, so a failed save leaves no
+    // trace that a restart could resurrect.
+    await _store.setRead([id], isRead: true);
+  });
+
+  @override
+  Future<void> markAllRead() => _guard(() async {
+    await _remote.markAllRead();
+    await _store.setRead(_knownIds, isRead: true);
+  });
+
+  /// The one place errors are translated: whatever goes wrong below, callers
+  /// only ever see a [NoticeFailure].
+  Future<T> _guard<T>(Future<T> Function() body) async {
+    try {
+      return await body();
+    } on DioException catch (e) {
+      throw switch (AppException.fromDio(e)) {
+        NetworkException() => const NetworkFailure(),
+        ServerException(:final statusCode) => ServerFailure(statusCode),
+        UnknownException() => const UnknownFailure(),
+      };
+    } on NoticeFailure {
+      rethrow;
+    } catch (_) {
+      // Malformed JSON (TypeError / FormatException) and the like.
+      throw const UnknownFailure();
+    }
+  }
+}
