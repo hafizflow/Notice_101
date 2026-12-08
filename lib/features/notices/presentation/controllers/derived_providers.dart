@@ -1,4 +1,5 @@
 import 'package:notice_101/features/notices/domain/notice.dart';
+import 'package:notice_101/features/notices/domain/notice_category.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notice_filter.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -27,4 +28,16 @@ List<Notice> visibleNotices(Ref ref) {
 int unreadCount(Ref ref) {
   final notices = ref.watch(noticesControllerProvider).value ?? const [];
   return notices.where((n) => !n.isRead).length;
+}
+
+/// Categories present in the loaded notices, in a fixed order, for the
+/// category chips.
+@riverpod
+List<NoticeCategory> presentCategories(Ref ref) {
+  final notices = ref.watch(noticesControllerProvider).value ?? const [];
+  final present = {for (final n in notices) n.category};
+  return [
+    for (final c in NoticeCategory.values)
+      if (present.contains(c)) c,
+  ];
 }

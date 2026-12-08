@@ -22,6 +22,9 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     this.minTapTarget = 48,
     this.unreadDot = 8,
     this.skeletonLine = 14,
+    this.iconGlyph = 24,
+    this.stateIconGlyph = 48,
+    this.badgeMinSize = 24,
   });
 
   final double xxs;
@@ -47,6 +50,15 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
 
   final double unreadDot;
   final double skeletonLine;
+
+  /// Icon size inside the category tile.
+  final double iconGlyph;
+
+  /// Icon size inside the empty / error circle.
+  final double stateIconGlyph;
+
+  /// Minimum width/height of the unread count badge.
+  final double badgeMinSize;
 
   static const AppSpacing regular = AppSpacing();
 
@@ -74,6 +86,9 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       minTapTarget: l(minTapTarget, other.minTapTarget),
       unreadDot: l(unreadDot, other.unreadDot),
       skeletonLine: l(skeletonLine, other.skeletonLine),
+      iconGlyph: l(iconGlyph, other.iconGlyph),
+      stateIconGlyph: l(stateIconGlyph, other.stateIconGlyph),
+      badgeMinSize: l(badgeMinSize, other.badgeMinSize),
     );
   }
 }

@@ -101,3 +101,58 @@ final class UnreadCountProvider extends $FunctionalProvider<int, int, int>
 }
 
 String _$unreadCountHash() => r'bf6c6a97b1a4ce6aecc9eaeb83e0d609c7a83a1e';
+
+/// Categories present in the loaded notices, in a fixed order, for the
+/// category chips.
+
+@ProviderFor(presentCategories)
+final presentCategoriesProvider = PresentCategoriesProvider._();
+
+/// Categories present in the loaded notices, in a fixed order, for the
+/// category chips.
+
+final class PresentCategoriesProvider
+    extends
+        $FunctionalProvider<
+          List<NoticeCategory>,
+          List<NoticeCategory>,
+          List<NoticeCategory>
+        >
+    with $Provider<List<NoticeCategory>> {
+  /// Categories present in the loaded notices, in a fixed order, for the
+  /// category chips.
+  PresentCategoriesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'presentCategoriesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$presentCategoriesHash();
+
+  @$internal
+  @override
+  $ProviderElement<List<NoticeCategory>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  List<NoticeCategory> create(Ref ref) {
+    return presentCategories(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(List<NoticeCategory> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<List<NoticeCategory>>(value),
+    );
+  }
+}
+
+String _$presentCategoriesHash() => r'54bf58f8f7a81afbc5bf980832b11a3b910c1e03';

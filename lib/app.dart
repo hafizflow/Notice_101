@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:notice_101/core/router/app_router.dart';
 import 'package:notice_101/core/theme/app_theme.dart';
+import 'package:notice_101/core/theme/theme_mode_controller.dart';
 
 class NoticeApp extends ConsumerWidget {
   const NoticeApp({super.key});
@@ -15,6 +16,7 @@ class NoticeApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
+      themeMode: ref.watch(themeModeControllerProvider),
       // easy_localization owns the locale; MaterialApp just follows it.
       locale: context.locale,
       supportedLocales: context.supportedLocales,

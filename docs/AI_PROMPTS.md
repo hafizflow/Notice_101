@@ -94,3 +94,26 @@ in-flight guards, pending-read overlay on refresh, stale-response guard, no Rive
 `MarkAllInFlight`, `NoticeFilter` (All/Unread + category, keeps opened notices visible in Unread),
 `ExpandedNoticeId` (one card at a time, reasoning in its doc comment), `visibleNotices` and
 `unreadCount`, plus 25 tests with a gated fake repository.
+
+## Prompt 5 — UI (2026-12-09)
+
+```
+Phase 4: the screen. Match the wireframes in the brief closely. Follow CLAUDE.md.
+- App bar: "Notices" title, unread count badge, a "Mark all read" action (disabled while in flight or when there are 0 unread), a language toggle (EN/বাং), and a debug icon only in kDebugMode that opens a bottom sheet with the DebugSwitches.
+- Filter chips: All / Unread (with count) and category chips (Exams, Classes, ...) in a wrapping row.
+- NoticeCard: category icon, title, "time · category", a "New" pill + dot + bold title for unread, faded when read, Semantics label. Tapping expands it in place with AnimatedSize to show the full body and marks it read immediately. Tapping again collapses it.
+- States: shimmer-style skeleton list (no extra package unless you justify it), empty "No notices yet", Unread-filter empty "You're all caught up", error view "Couldn't load notices" with Retry. All visible and working with the 5 s delay.
+- RefreshIndicator pull to refresh, working on the empty and error states too (AlwaysScrollableScrollPhysics).
+- Rollback snackbar: "Couldn't mark as read" + RETRY (calls markRead again). Mark-all failure gets its own message. No raw errors anywhere.
+- Light and dark, EN and BN checked. No overflow at 1.3× text scale.
+- Widget tests for loading, empty, caught-up, error→retry, and tap-to-expand-marks-read.
+Run tests, analyze, format. Log the prompt. Commit: "feat(notices): notice board screen with all states".
+```
+
+**Produced:** the notices screen (app bar with badge, Mark all read, language toggle, debug sheet;
+wrapping filter chips; expanding `NoticeCard`; skeleton/empty/caught-up/filtered-empty/error
+states; pull to refresh everywhere; rollback, mark-all and refresh snackbars; screen-reader
+announcement on rollback), a package-free shimmer, a theme-mode override in the debug sheet, and
+15 widget tests including 1.3× text on a 360 dp phone in EN and BN. Fixes found on the way: the
+app-bar actions overflowed at 1.3× (Mark all read becomes an icon button there), and component
+text styles had no font size (theme now merges the typography geometry).

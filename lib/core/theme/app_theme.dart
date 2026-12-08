@@ -56,16 +56,22 @@ abstract final class AppTheme {
   static ThemeData _build(ColorScheme scheme, AppColors colors) {
     const spacing = AppSpacing.regular;
     final base = ThemeData(colorScheme: scheme);
-    final text = base.textTheme;
+    // ThemeData.textTheme carries colours but no sizes: Theme.of merges the
+    // size "geometry" in later. Component styles set here (app bar title,
+    // chips, buttons) replace that whole style, so give them the geometry
+    // now or they silently fall back to 14 px.
+    final text = base.typography.englishLike.merge(base.textTheme);
 
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,
       extensions: <ThemeExtension<dynamic>>[spacing, colors],
-      textTheme: text.copyWith(
-        headlineSmall: text.headlineSmall?.copyWith(
+      textTheme: base.textTheme.copyWith(
+        headlineSmall: base.textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.w700,
         ),
-        titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        titleMedium: base.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
@@ -74,7 +80,7 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: text.titleLarge?.copyWith(
+        titleTextStyle: text.headlineSmall?.copyWith(
           color: scheme.onSurface,
           fontWeight: FontWeight.w700,
         ),
