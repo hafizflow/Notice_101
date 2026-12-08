@@ -1,0 +1,62 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'notice_filter.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(NoticeFilter)
+final noticeFilterProvider = NoticeFilterProvider._();
+
+final class NoticeFilterProvider
+    extends $NotifierProvider<NoticeFilter, NoticeFilterState> {
+  NoticeFilterProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'noticeFilterProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$noticeFilterHash();
+
+  @$internal
+  @override
+  NoticeFilter create() => NoticeFilter();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NoticeFilterState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NoticeFilterState>(value),
+    );
+  }
+}
+
+String _$noticeFilterHash() => r'11781c225f46222cde47f7dc18172b1390d25ce0';
+
+abstract class _$NoticeFilter extends $Notifier<NoticeFilterState> {
+  NoticeFilterState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<NoticeFilterState, NoticeFilterState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<NoticeFilterState, NoticeFilterState>,
+              NoticeFilterState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

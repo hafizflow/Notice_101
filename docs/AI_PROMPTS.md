@@ -77,3 +77,20 @@ Run codegen, tests, analyze, format. Log the prompt. Commit: "feat(notices): add
 sealed failures, `MockApiAdapter` (4 endpoints, one-shot faults, seed date shifting),
 `ConnectivityInterceptor`, `DebugSwitches`, `ReadStateStore` (stores read/unread overrides, per
 PLAN A7, instead of a plain id set), DTOs, repository with merge + failure mapping, and 31 new tests.
+
+## Prompt 4 — State management (2026-12-09)
+
+```
+Phase 3: presentation state (no widgets yet). Follow CLAUDE.md.
+- NoticesController (@riverpod AsyncNotifier): load, refresh (keeps the previous data while loading), markRead(id) and markAllRead(), both optimistic with rollback. Return a sealed outcome (success / rolledBack / ignored) so the UI decides on the snackbar.
+- Double-tap guard with an in-flight id set. A mark-all-read in-flight flag. Pending optimistic reads are overlaid on a refresh that completes mid-save.
+- NoticeFilter notifier (All/Unread + optional category). Derived providers: visibleNotices, unreadCount, expandedNoticeId (single card open at a time; say if you'd allow multiple and why).
+- Tests with ProviderContainer and a fake repository: optimistic update, rollback on failure, the item becomes unread again, the badge count goes back up, double tap fires one request, mark-all rollback restores the exact previous flags, the filter interacts correctly with mark read.
+Run tests, analyze, format. Log the prompt. Commit: "feat(notices): optimistic read state with rollback".
+```
+
+**Produced:** `NoticesController` (optimistic markRead/markAllRead with sealed `SaveOutcome`,
+in-flight guards, pending-read overlay on refresh, stale-response guard, no Riverpod auto-retry),
+`MarkAllInFlight`, `NoticeFilter` (All/Unread + category, keeps opened notices visible in Unread),
+`ExpandedNoticeId` (one card at a time, reasoning in its doc comment), `visibleNotices` and
+`unreadCount`, plus 25 tests with a gated fake repository.
