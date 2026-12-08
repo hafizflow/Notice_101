@@ -117,3 +117,20 @@ announcement on rollback), a package-free shimmer, a theme-mode override in the 
 15 widget tests including 1.3× text on a 360 dp phone in EN and BN. Fixes found on the way: the
 app-bar actions overflowed at 1.3× (Mark all read becomes an icon button there), and component
 text styles had no font size (theme now merges the typography geometry).
+
+## Prompt 6 — Bonus (2026-12-09)
+
+```
+Phase 5: bonus items. Keep each one small and well tested.
+1. Category filter chips (if not already done).
+2. Swipe to mark read/unread with an Undo snackbar. The API has no unread endpoint: add POST /notices/{id}/unread to the mock, document it in the README as a contract extension, and keep the same optimistic/rollback rules.
+3. Attachment chip when a notice has a link (show only, no real network call).
+Run tests, analyze, format. Log the prompt. Commit: "feat(notices): category filters, swipe actions and attachment chip".
+```
+
+**Produced:** (1) category chips were already done in Phase 4. (2) `POST /notices/{id}/unread`
+through mock, data source, repository (persists an explicit unread) and controller
+(`markUnread`, same optimistic/rollback/double-tap rules); swipe either way on a card with an Undo
+snackbar, a separate failure message, and a screen-reader custom action for the same toggle;
+README documents the contract extension. (3) display-only `AttachmentChip` in the opened card.
+8 new tests.

@@ -14,6 +14,8 @@ import 'package:dio/dio.dart';
 /// - `GET  /notices?filter=unread` → 200, same shape, only `is_read: false`
 /// - `POST /notices/{id}/read`     → 200 `{ id, is_read: true }`, 404 if unknown
 /// - `POST /notices/read-all`      → 200 `{ updated: <count> }`
+/// - `POST /notices/{id}/unread`   → 200 `{ id, is_read: false }`, 404 if unknown
+///   (contract EXTENSION for the swipe-to-unread bonus; not in the brief)
 ///
 /// Read flags live in memory, so the next GET reflects a successful POST.
 /// There are no random errors: [failNextLoad] / [failNextSave] are asked on
@@ -42,7 +44,7 @@ class MockApiAdapter implements HttpClientAdapter {
 
   List<Map<String, dynamic>>? _notices;
 
-  static final RegExp _markReadPath = RegExp(r'^/notices/([^/]+)/read$');
+  static final RegExp _markPath = RegExp(r'^/notices/([^/]+)/(read|unread)$');
 
   @override
   Future<ResponseBody> fetch(
@@ -83,14 +85,15 @@ class MockApiAdapter implements HttpClientAdapter {
       return _json(200, {'updated': updated});
     }
 
-    final match = _markReadPath.firstMatch(path);
+    final match = _markPath.firstMatch(path);
     if (method == 'POST' && match != null) {
       if (failNextSave()) return _error(500, 'save_failed');
       final id = match.group(1)!;
+      final isRead = match.group(2) == 'read';
       final notice = notices.where((n) => n['id'] == id).firstOrNull;
       if (notice == null) return _error(404, 'notice_not_found');
-      notice['is_read'] = true;
-      return _json(200, {'id': id, 'is_read': true});
+      notice['is_read'] = isRead;
+      return _json(200, {'id': id, 'is_read': isRead});
     }
 
     return _error(404, 'route_not_found');

@@ -62,6 +62,12 @@ class FakeNoticeRepository implements NoticeRepository {
   }
 
   @override
+  Future<void> markUnread(String id) async {
+    markUnreadCalls.add(id);
+    await _save(() => _setServer({id}, isRead: false));
+  }
+
+  @override
   Future<void> markAllRead() async {
     markAllCalls++;
     await _save(

@@ -27,6 +27,21 @@ flutter run
 *TODO (Phase 6): text diagram.* Feature-first: `lib/features/notices/{domain,data,presentation}`
 plus shared `lib/core`. Presentation never imports data.
 
+## Mock API contract
+
+| Call | Returns |
+|---|---|
+| `GET /notices` | 200 `{ server_time, notices: [...] }` |
+| `GET /notices?filter=unread` | same shape, only `is_read: false` |
+| `POST /notices/{id}/read` | 200 `{ id, is_read: true }` (404 for an unknown id) |
+| `POST /notices/read-all` | 200 `{ updated: <count> }` |
+| `POST /notices/{id}/unread` | 200 `{ id, is_read: false }` — **contract extension**, see below |
+
+**Extension: `POST /notices/{id}/unread`.** The brief's bonus asks for swipe to mark read *or
+unread*, but its API has no way to mark a notice unread. Rather than fake it on the client, the
+mock gains a symmetric endpoint, and marking unread follows the same optimistic + rollback +
+double-tap rules as marking read. A real backend would need the same endpoint.
+
 ## Key decisions
 
 - **`material_ui` instead of `package:flutter/material.dart`.** Flutter 3.47+ moved Material

@@ -60,6 +60,71 @@ class NoticeActions {
     );
   }
 
+  /// Swipe (or the screen-reader action): flip read/unread, with Undo.
+  Future<void> onToggleRead(Notice notice) =>
+      _setRead(notice, isRead: !notice.isRead, offerUndo: true);
+
+  Future<void> _setRead(
+    Notice notice, {
+    required bool isRead,
+    required bool offerUndo,
+  }) async {
+    final messenger = ScaffoldMessenger.of(_context);
+    final view = View.of(_context);
+    final direction = Directionality.of(_context);
+    final languageCode = _context.locale.languageCode;
+
+    if (!isRead) {
+      // An open card means "I'm reading it"; marking unread closes it.
+      _ref.read(expandedNoticeIdProvider.notifier).collapse(notice.id);
+    }
+    final save = isRead
+        ? _controller.markRead(notice.id)
+        : _controller.markUnread(notice.id);
+
+    if (offerUndo) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              isRead
+                  ? 'feedback.markedRead'.tr()
+                  : 'feedback.markedUnread'.tr(),
+            ),
+            action: SnackBarAction(
+              label: 'feedback.undo'.tr(),
+              // Wait for the first save, or the in-flight guard would
+              // ignore the undo.
+              onPressed: () async {
+                await save;
+                await _setRead(notice, isRead: !isRead, offerUndo: false);
+              },
+            ),
+          ),
+        );
+    }
+
+    final outcome = await save;
+    if (outcome is! SaveRolledBack) return;
+    await SemanticsService.sendAnnouncement(
+      view,
+      isRead
+          ? 'feedback.rolledBackAnnouncement'.tr(
+              args: [notice.title.resolve(languageCode)],
+            )
+          : 'feedback.markUnreadFailed'.tr(),
+      direction,
+    );
+    _showFailure(
+      messenger,
+      isRead
+          ? 'feedback.markReadFailed'.tr()
+          : 'feedback.markUnreadFailed'.tr(),
+      onRetry: () => _setRead(notice, isRead: isRead, offerUndo: false),
+    );
+  }
+
   Future<void> onMarkAllRead() async {
     final messenger = ScaffoldMessenger.of(_context);
     final outcome = await _controller.markAllRead();

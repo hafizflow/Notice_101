@@ -23,6 +23,13 @@ class NoticeRemoteDataSource {
     );
   }
 
+  /// Contract extension (swipe-to-unread bonus), see README.
+  Future<void> markUnread(String id) async {
+    await _dio.post<Map<String, dynamic>>(
+      '/notices/${Uri.encodeComponent(id)}/unread',
+    );
+  }
+
   /// Returns how many notices the server changed.
   Future<int> markAllRead() async {
     final response = await _dio.post<Map<String, dynamic>>('/notices/read-all');

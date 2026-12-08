@@ -15,6 +15,9 @@ abstract interface class NoticeRepository {
 
   /// Marks every notice read on the server, then remembers it locally.
   Future<void> markAllRead();
+
+  /// Marks one notice unread (swipe bonus; uses the `/unread` extension).
+  Future<void> markUnread(String id);
 }
 
 /// Declared here, typed as the abstract [NoticeRepository], so presentation

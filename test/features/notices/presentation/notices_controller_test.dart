@@ -105,6 +105,31 @@ void main() {
     });
   });
 
+  group('markUnread (swipe bonus)', () {
+    test('is optimistic and rolls back on failure', () async {
+      repo.saveGate = Completer<void>();
+      repo.failNextSave = const ServerFailure(500);
+      final pending = controller().markUnread('c');
+
+      expect(isRead('c'), isFalse);
+      expect(unread(), 3);
+
+      repo.saveGate!.complete();
+      expect(await pending, isA<SaveRolledBack>());
+      expect(isRead('c'), isTrue);
+      expect(unread(), 2);
+    });
+
+    test('double swipe sends one request', () async {
+      repo.saveGate = Completer<void>();
+      final first = controller().markUnread('c');
+      expect(await controller().markUnread('c'), isA<SaveIgnored>());
+      repo.saveGate!.complete();
+      expect(await first, isA<SaveSucceeded>());
+      expect(repo.markUnreadCalls, ['c']);
+    });
+  });
+
   group('markAllRead', () {
     test('is optimistic and disables itself while in flight', () async {
       repo.saveGate = Completer<void>();

@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:notice_101/core/theme/app_theme.dart';
@@ -17,6 +18,7 @@ class NoticeCard extends StatelessWidget {
     required this.languageCode,
     required this.expanded,
     required this.onTap,
+    required this.onToggleRead,
     this.footer,
     super.key,
   });
@@ -28,6 +30,10 @@ class NoticeCard extends StatelessWidget {
   final String languageCode;
   final bool expanded;
   final VoidCallback onTap;
+
+  /// Exposed to screen readers as a custom action, since swiping is not
+  /// discoverable without sight.
+  final VoidCallback onToggleRead;
 
   /// Extra content under the body when expanded (e.g. attachment chip).
   final Widget? footer;
@@ -47,6 +53,11 @@ class NoticeCard extends StatelessWidget {
           ? 'card.unreadLabel'.tr(namedArgs: {'title': title, 'meta': meta})
           : 'card.readLabel'.tr(namedArgs: {'title': title, 'meta': meta}),
       hint: expanded ? 'card.collapseHint'.tr() : 'card.expandHint'.tr(),
+      customSemanticsActions: {
+        CustomSemanticsAction(
+          label: unread ? 'card.markRead'.tr() : 'card.markUnread'.tr(),
+        ): onToggleRead,
+      },
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(

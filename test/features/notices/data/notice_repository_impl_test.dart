@@ -100,6 +100,18 @@ void main() {
       expect(restarted.firstWhere((n) => n.id == 'n_003').isRead, isTrue);
     });
 
+    test(
+      'markUnread persists an explicit unread that beats the seed',
+      () async {
+        // n_002 is read in the seed.
+        await repoWith(buildAdapter(switches)).markUnread('n_002');
+        expect(store.readOverrides(), {'n_002': false});
+
+        final restarted = await repoWith(buildAdapter(switches)).fetchNotices();
+        expect(restarted.firstWhere((n) => n.id == 'n_002').isRead, isFalse);
+      },
+    );
+
     test('markAllRead persists every fetched id', () async {
       final repo = repoWith(buildAdapter(switches));
       await repo.fetchNotices();

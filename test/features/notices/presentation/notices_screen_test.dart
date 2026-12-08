@@ -171,6 +171,74 @@ void main() {
     );
   });
 
+  testWidgets('swipe marks read, and Undo marks it unread again', (
+    tester,
+  ) async {
+    final repo = sampleRepo();
+    await pumpNoticeApp(tester, repo);
+
+    await tester.drag(find.text('Title a'), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Marked as read'), findsOneWidget);
+    expect(find.text('New'), findsOneWidget);
+    expect(find.text('Title a'), findsOneWidget, reason: 'card stays');
+
+    await tester.tap(find.text('UNDO'));
+    await tester.pumpAndSettle();
+    expect(find.text('New'), findsNWidgets(2));
+    expect(repo.markReadCalls, ['a']);
+    expect(repo.markUnreadCalls, ['a']);
+  });
+
+  testWidgets('swipe on a read notice marks it unread', (tester) async {
+    final repo = sampleRepo();
+    await pumpNoticeApp(tester, repo);
+
+    await tester.drag(find.text('Title c'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('Marked as unread'), findsOneWidget);
+    expect(find.text('New'), findsNWidgets(3));
+  });
+
+  testWidgets('failed swipe-to-unread rolls back with its own message', (
+    tester,
+  ) async {
+    final repo = sampleRepo()..failNextSave = const ServerFailure(500);
+    await pumpNoticeApp(tester, repo);
+
+    await tester.drag(find.text('Title c'), const Offset(500, 0));
+    await tester.pumpAndSettle();
+    expect(find.text("Couldn't mark as unread"), findsOneWidget);
+    expect(find.text('New'), findsNWidgets(2));
+  });
+
+  testWidgets('attachment chip shows when an open notice has a link', (
+    tester,
+  ) async {
+    await pumpNoticeApp(
+      tester,
+      FakeNoticeRepository([
+        testNotice('l', link: 'https://example.com/files/routine.pdf'),
+        testNotice('n'),
+      ]),
+    );
+    expect(find.text('routine.pdf'), findsNothing);
+
+    await tester.tap(find.text('Title l'));
+    await tester.pumpAndSettle();
+    expect(find.text('routine.pdf'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Attachment: routine.pdf')),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Title l'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title n'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.attach_file_rounded), findsNothing);
+  });
+
   testWidgets('category chip filters the list', (tester) async {
     await pumpNoticeApp(tester, sampleRepo());
 

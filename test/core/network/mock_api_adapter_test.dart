@@ -50,6 +50,15 @@ void main() {
     expect(again.data, {'updated': 0});
   });
 
+  test(
+    'POST /notices/{id}/unread (contract extension) flips it back',
+    () async {
+      final r = await dio.post<Map<String, dynamic>>('/notices/n_002/unread');
+      expect(r.data, {'id': 'n_002', 'is_read': false});
+      expect(await getNotices(unread: true), hasLength(7));
+    },
+  );
+
   test('unknown id is a 404', () async {
     await expectLater(
       dio.post<void>('/notices/nope/read'),

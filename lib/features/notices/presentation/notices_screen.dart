@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,11 +14,13 @@ import 'package:notice_101/features/notices/presentation/controllers/expanded_no
 import 'package:notice_101/features/notices/presentation/controllers/notice_filter.dart';
 import 'package:notice_101/features/notices/presentation/controllers/notices_controller.dart';
 import 'package:notice_101/features/notices/presentation/notice_actions.dart';
+import 'package:notice_101/features/notices/presentation/widgets/attachment_chip.dart';
 import 'package:notice_101/features/notices/presentation/widgets/category_visuals.dart';
 import 'package:notice_101/features/notices/presentation/widgets/filter_chips_row.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_app_bar.dart';
 import 'package:notice_101/features/notices/presentation/widgets/notices_skeleton.dart';
+import 'package:notice_101/features/notices/presentation/widgets/swipe_background.dart';
 
 /// The one screen: app bar, filter chips and the notice list with its
 /// Loading / Empty / Caught-up / Error states.
@@ -148,13 +152,35 @@ class _NoticeTile extends ConsumerWidget {
       now: ref.watch(clockProvider).now(),
       languageCode: language,
     );
-    return NoticeCard(
-      key: ValueKey(notice.id),
-      notice: notice,
-      meta: '$time · ${notice.category.label}',
-      languageCode: language,
-      expanded: expanded,
-      onTap: () => actions.onNoticeTap(notice),
+    final markAsRead = !notice.isRead;
+    return Dismissible(
+      key: ValueKey('swipe-${notice.id}'),
+      // Swiping flips read/unread; the card itself never leaves the list
+      // (returning false snaps it back), the filter decides visibility.
+      confirmDismiss: (_) async {
+        unawaited(actions.onToggleRead(notice));
+        return false;
+      },
+      background: SwipeBackground(
+        markAsRead: markAsRead,
+        alignment: AlignmentDirectional.centerStart,
+      ),
+      secondaryBackground: SwipeBackground(
+        markAsRead: markAsRead,
+        alignment: AlignmentDirectional.centerEnd,
+      ),
+      child: NoticeCard(
+        notice: notice,
+        meta: '$time · ${notice.category.label}',
+        languageCode: language,
+        expanded: expanded,
+        onTap: () => actions.onNoticeTap(notice),
+        onToggleRead: () => actions.onToggleRead(notice),
+        footer: switch (notice.link) {
+          final link? => AttachmentChip(link: link),
+          null => null,
+        },
+      ),
     );
   }
 }

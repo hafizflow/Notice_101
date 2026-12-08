@@ -75,6 +75,9 @@ class NoticesController extends _$NoticesController {
   /// Opens-and-reads: optimistic mark-as-read with rollback.
   Future<SaveOutcome> markRead(String id) => _saveOne(id, isRead: true);
 
+  /// Swipe bonus: optimistic mark-as-unread with the same rules.
+  Future<SaveOutcome> markUnread(String id) => _saveOne(id, isRead: false);
+
   /// Optimistic "mark all read". On failure every notice goes back to the
   /// exact flag it had before (a snapshot), except ones whose own save
   /// finished meanwhile.
@@ -128,7 +131,7 @@ class NoticesController extends _$NoticesController {
     final markAllSuccessesAtStart = _markAllSuccesses;
 
     try {
-      await _repository.markRead(id);
+      await (isRead ? _repository.markRead(id) : _repository.markUnread(id));
       return const SaveSucceeded();
     } on NoticeFailure catch (failure) {
       if (isRead && _markAllSuccesses != markAllSuccessesAtStart) {

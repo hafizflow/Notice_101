@@ -44,6 +44,13 @@ class NoticeRepositoryImpl implements NoticeRepository {
   });
 
   @override
+  Future<void> markUnread(String id) => _guard(() async {
+    await _remote.markUnread(id);
+    // Stored as an explicit `false` so it beats a seed that says read.
+    await _store.setRead([id], isRead: false);
+  });
+
+  @override
   Future<void> markAllRead() => _guard(() async {
     await _remote.markAllRead();
     await _store.setRead(_knownIds, isRead: true);
