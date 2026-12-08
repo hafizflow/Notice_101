@@ -1,0 +1,82 @@
+{
+  "app": {
+    "title": "Notice 101"
+  },
+  "notices": {
+    "title": "Notices",
+    "markAllRead": "Mark all read",
+    "unreadBadge": "{} unread notices"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "unreadWithCount": "Unread {}",
+    "semantics": "Filter notices"
+  },
+  "categories": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General",
+    "payments": "Payments",
+    "unknown": "Other"
+  },
+  "card": {
+    "new": "New",
+    "unreadLabel": "Unread notice. {title}. {meta}",
+    "readLabel": "Notice. {title}. {meta}",
+    "expandHint": "Open notice",
+    "collapseHint": "Close notice",
+    "markRead": "Mark read",
+    "markUnread": "Mark unread",
+    "attachment": "Attachment",
+    "attachmentLabel": "Attachment: {}"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{} min ago",
+    "hoursAgo": "{} h ago",
+    "yesterday": "Yesterday"
+  },
+  "states": {
+    "emptyTitle": "No notices yet",
+    "emptyMessage": "New notices from your school show up here",
+    "caughtUpTitle": "You're all caught up",
+    "caughtUpMessage": "You have read every notice. Nice work!",
+    "filteredEmptyTitle": "Nothing here",
+    "filteredEmptyMessage": "No notices match this filter",
+    "errorTitle": "Couldn't load notices",
+    "errorMessage": "Check your connection and try again.",
+    "retry": "Retry",
+    "loading": "Loading notices"
+  },
+  "feedback": {
+    "markReadFailed": "Couldn't mark as read",
+    "markAllReadFailed": "Couldn't mark all notices as read",
+    "markUnreadFailed": "Couldn't mark as unread",
+    "refreshFailed": "Couldn't refresh. Showing your saved notices.",
+    "markedRead": "Marked as read",
+    "markedUnread": "Marked as unread",
+    "allMarkedRead": "All notices marked as read",
+    "retry": "RETRY",
+    "undo": "UNDO",
+    "rolledBackAnnouncement": "Couldn't save. {} is unread again."
+  },
+  "language": {
+    "toggle": "বাং",
+    "tooltip": "বাংলায় দেখুন"
+  },
+  "debug": {
+    "tooltip": "Debug switches",
+    "title": "Debug switches",
+    "failNextLoad": "Fail next load",
+    "failNextLoadHint": "The next fetch fails once, then resets",
+    "failNextSave": "Fail next save",
+    "failNextSaveHint": "The next mark-read fails once, then resets",
+    "forceEmpty": "Force empty",
+    "forceEmptyHint": "The API returns no notices until turned off",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  }
+}

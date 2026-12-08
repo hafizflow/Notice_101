@@ -1,0 +1,82 @@
+{
+  "app": {
+    "title": "নোটিশ ১০১"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "markAllRead": "সব পড়া হয়েছে",
+    "unreadBadge": "{}টি না-পড়া নোটিশ"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "না-পড়া",
+    "unreadWithCount": "না-পড়া {}",
+    "semantics": "নোটিশ ফিল্টার"
+  },
+  "categories": {
+    "classes": "ক্লাস",
+    "exams": "পরীক্ষা",
+    "general": "সাধারণ",
+    "payments": "পেমেন্ট",
+    "unknown": "অন্যান্য"
+  },
+  "card": {
+    "new": "নতুন",
+    "unreadLabel": "না-পড়া নোটিশ। {title}। {meta}",
+    "readLabel": "নোটিশ। {title}। {meta}",
+    "expandHint": "নোটিশ খুলুন",
+    "collapseHint": "নোটিশ বন্ধ করুন",
+    "markRead": "পড়া হয়েছে",
+    "markUnread": "না-পড়া করুন",
+    "attachment": "সংযুক্তি",
+    "attachmentLabel": "সংযুক্তি: {}"
+  },
+  "time": {
+    "justNow": "এইমাত্র",
+    "minutesAgo": "{} মিনিট আগে",
+    "hoursAgo": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল"
+  },
+  "states": {
+    "emptyTitle": "এখনো কোনো নোটিশ নেই",
+    "emptyMessage": "আপনার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caughtUpTitle": "সব নোটিশ পড়া শেষ",
+    "caughtUpMessage": "আপনি সব নোটিশ পড়ে ফেলেছেন। দারুণ!",
+    "filteredEmptyTitle": "এখানে কিছু নেই",
+    "filteredEmptyMessage": "এই ফিল্টারে কোনো নোটিশ নেই",
+    "errorTitle": "নোটিশ লোড করা যায়নি",
+    "errorMessage": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "retry": "আবার চেষ্টা করুন",
+    "loading": "নোটিশ লোড হচ্ছে"
+  },
+  "feedback": {
+    "markReadFailed": "পড়া হিসেবে সেভ করা যায়নি",
+    "markAllReadFailed": "সব নোটিশ পড়া হিসেবে সেভ করা যায়নি",
+    "markUnreadFailed": "না-পড়া হিসেবে সেভ করা যায়নি",
+    "refreshFailed": "রিফ্রেশ করা যায়নি। আগের নোটিশগুলো দেখানো হচ্ছে।",
+    "markedRead": "পড়া হিসেবে চিহ্নিত",
+    "markedUnread": "না-পড়া হিসেবে চিহ্নিত",
+    "allMarkedRead": "সব নোটিশ পড়া হিসেবে চিহ্নিত",
+    "retry": "আবার চেষ্টা",
+    "undo": "ফিরিয়ে নিন",
+    "rolledBackAnnouncement": "সেভ করা যায়নি। {} আবার না-পড়া।"
+  },
+  "language": {
+    "toggle": "EN",
+    "tooltip": "Switch to English"
+  },
+  "debug": {
+    "tooltip": "ডিবাগ সুইচ",
+    "title": "ডিবাগ সুইচ",
+    "failNextLoad": "পরের লোড ব্যর্থ করুন",
+    "failNextLoadHint": "পরের লোড একবার ব্যর্থ হবে, তারপর ঠিক হয়ে যাবে",
+    "failNextSave": "পরের সেভ ব্যর্থ করুন",
+    "failNextSaveHint": "পরের পড়া-চিহ্ন একবার ব্যর্থ হবে, তারপর ঠিক হয়ে যাবে",
+    "forceEmpty": "খালি তালিকা",
+    "forceEmptyHint": "বন্ধ না করা পর্যন্ত কোনো নোটিশ আসবে না",
+    "theme": "থিম",
+    "themeSystem": "সিস্টেম",
+    "themeLight": "লাইট",
+    "themeDark": "ডার্ক"
+  }
+}
