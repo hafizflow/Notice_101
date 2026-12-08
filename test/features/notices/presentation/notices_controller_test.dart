@@ -206,6 +206,16 @@ void main() {
       expect(notices(), hasLength(3));
     });
 
+    test('from an empty list, a failure shows the Error state', () async {
+      repo.serverNotices = [];
+      await controller().refresh();
+      expect(notices(), isEmpty);
+
+      repo.failNextFetch = const NetworkFailure();
+      expect(await controller().refresh(), isA<NetworkFailure>());
+      expect(container.read(noticesControllerProvider).hasError, isTrue);
+    });
+
     test('overlays a save that is still in flight', () async {
       repo.saveGate = Completer<void>();
       final save = controller().markRead('a');

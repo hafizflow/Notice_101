@@ -50,13 +50,14 @@ class NoticesController extends _$NoticesController {
     state = result.whenData(_overlayPending);
   }
 
-  /// Pull to refresh. With data on screen the list stays put while loading
-  /// and a failure is returned (for a snackbar) instead of replacing the
-  /// list with the Error state. Without data it behaves like [retry].
+  /// Pull to refresh. With notices on screen the list stays put while
+  /// loading and a failure is returned (for a snackbar) instead of replacing
+  /// the list with the Error state. With nothing to keep (no data, or an
+  /// empty list) it behaves like [retry], so a failure shows the Error view.
   ///
   /// Returns the failure, or null on success.
   Future<NoticeFailure?> refresh() async {
-    if (!state.hasValue) {
+    if (state.value?.isEmpty ?? true) {
       await retry();
       final error = state.error;
       return error is NoticeFailure ? error : null;

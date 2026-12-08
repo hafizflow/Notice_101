@@ -53,7 +53,7 @@ class StateView extends StatelessWidget {
                     child: Icon(
                       icon,
                       size: spacing.stateIconGlyph,
-                      color: iconColor ?? theme.colorScheme.primary,
+                      color: iconColor ?? context.appColors.brandIcon,
                     ),
                   ),
                 ),

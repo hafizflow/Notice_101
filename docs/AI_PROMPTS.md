@@ -134,3 +134,24 @@ through mock, data source, repository (persists an explicit unread) and controll
 snackbar, a separate failure message, and a screen-reader custom action for the same toggle;
 README documents the contract extension. (3) display-only `AttachmentChip` in the opened card.
 8 new tests.
+
+## Prompt 7 — Polish + deliverables (2026-12-09)
+
+```
+Phase 6: polish and deliverables.
+- Accessibility pass: semantics, tap targets, contrast in both themes, screen-reader announcement on rollback.
+- Remove dead code and TODOs. Make sure presentation never imports data (grep it and show me).
+- Add a GitHub Actions workflow: flutter analyze, dart format --set-exit-if-changed, flutter test.
+- README: overview, how to run (flutter version, pub get, build_runner, run), how to trigger each state (debug sheet + airplane mode + forceEmpty), architecture diagram (text), key decisions with trade-offs, what I cut, what I'd do with more time, a link to docs/AI_PROMPTS.md, and a screenshots section with placeholders for: Notices, Notice opened, Save failed, Loading, Empty, Error, Caught up, Dark mode, Bangla.
+- Final run: flutter analyze (0 issues), format check, all tests green.
+Log the prompt. Commit: "docs: README, CI and polish".
+```
+
+**Produced:** contrast fixes found by computing WCAG ratios (light primary for text-bearing fills
+`#0E7490`, readable faded text, opacity only on the icon tile), one merged semantics node per card
+(the guideline test caught an unlabelled tap node), Flutter accessibility guideline tests for every
+state in both themes, `test/architecture_test.dart` enforcing the layer rules
+(`grep -rn import lib/features/notices/presentation | grep /data/` → 0 matches), removal of unused
+`cupertino_icons`, `flutter_localizations` and `intl`, a failed refresh from an empty list now shows
+the Error view, the CI workflow (also checks generated code is current, which caught a stale
+provider hash), and the full README.

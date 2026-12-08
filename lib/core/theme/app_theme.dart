@@ -8,10 +8,15 @@ import 'package:notice_101/core/theme/palette.dart';
 ///
 /// The scheme starts from `ColorScheme.fromSeed` (so every Material slot has a
 /// sensible tone) and then pins the brand colours the brief asks for.
+///
+/// Contrast (WCAG AA, checked in Phase 6): text-bearing fills use
+/// [Palette.primaryDeep] in light mode because white on the brand cyan is
+/// only 3.7:1. The brand cyan stays the seed and the icon colour
+/// (`AppColors.brandIcon`, 3.3:1 on the tint, enough for non-text).
 abstract final class AppTheme {
   static ThemeData get light {
     final scheme = ColorScheme.fromSeed(seedColor: Palette.primary).copyWith(
-      primary: Palette.primary,
+      primary: Palette.primaryDeep,
       onPrimary: Palette.white,
       primaryContainer: Palette.tint,
       onPrimaryContainer: Palette.ink,

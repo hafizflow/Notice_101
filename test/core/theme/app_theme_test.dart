@@ -18,7 +18,8 @@ void main() {
 
   test('light theme uses the brief palette', () {
     final scheme = AppTheme.light.colorScheme;
-    expect(scheme.primary, Palette.primary);
+    expect(scheme.primary, Palette.primaryDeep, reason: 'AA contrast');
+    expect(AppColors.light.brandIcon, Palette.primary);
     expect(scheme.onSurface, Palette.ink);
     expect(scheme.error, Palette.error);
     expect(scheme.primaryContainer, Palette.tint);

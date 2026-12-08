@@ -14,6 +14,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.skeletonHighlight,
     required this.errorTint,
     required this.snackbarAction,
+    required this.brandIcon,
   });
 
   /// "New" pill text and the unread dot.
@@ -37,6 +38,9 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Action label on the (always dark) snackbar, e.g. RETRY.
   final Color snackbarAction;
 
+  /// Brand cyan for icons (category tiles, empty state).
+  final Color brandIcon;
+
   static const AppColors light = AppColors(
     unreadAccent: Palette.primaryDeep,
     readText: Palette.inkFaded,
@@ -46,6 +50,7 @@ class AppColors extends ThemeExtension<AppColors> {
     skeletonHighlight: Palette.skeletonHighlight,
     errorTint: Palette.errorTint,
     snackbarAction: Palette.snackbarAction,
+    brandIcon: Palette.primary,
   );
 
   static const AppColors dark = AppColors(
@@ -57,6 +62,7 @@ class AppColors extends ThemeExtension<AppColors> {
     skeletonHighlight: Palette.darkSkeletonHighlight,
     errorTint: Palette.darkErrorTint,
     snackbarAction: Palette.snackbarAction,
+    brandIcon: Palette.darkPrimary,
   );
 
   @override
@@ -69,6 +75,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? skeletonHighlight,
     Color? errorTint,
     Color? snackbarAction,
+    Color? brandIcon,
   }) {
     return AppColors(
       unreadAccent: unreadAccent ?? this.unreadAccent,
@@ -79,6 +86,7 @@ class AppColors extends ThemeExtension<AppColors> {
       skeletonHighlight: skeletonHighlight ?? this.skeletonHighlight,
       errorTint: errorTint ?? this.errorTint,
       snackbarAction: snackbarAction ?? this.snackbarAction,
+      brandIcon: brandIcon ?? this.brandIcon,
     );
   }
 
@@ -98,6 +106,7 @@ class AppColors extends ThemeExtension<AppColors> {
       )!,
       errorTint: Color.lerp(errorTint, other.errorTint, t)!,
       snackbarAction: Color.lerp(snackbarAction, other.snackbarAction, t)!,
+      brandIcon: Color.lerp(brandIcon, other.brandIcon, t)!,
     );
   }
 }

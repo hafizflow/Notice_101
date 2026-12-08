@@ -38,62 +38,61 @@ class NoticeCard extends StatelessWidget {
   /// Extra content under the body when expanded (e.g. attachment chip).
   final Widget? footer;
 
-  static const double _readOpacity = 0.6;
-
   @override
   Widget build(BuildContext context) {
     final spacing = context.spacing;
     final title = notice.title.resolve(languageCode);
     final unread = !notice.isRead;
 
-    return Semantics(
-      button: true,
-      expanded: expanded,
-      label: unread
-          ? 'card.unreadLabel'.tr(namedArgs: {'title': title, 'meta': meta})
-          : 'card.readLabel'.tr(namedArgs: {'title': title, 'meta': meta}),
-      hint: expanded ? 'card.collapseHint'.tr() : 'card.expandHint'.tr(),
-      customSemanticsActions: {
-        CustomSemanticsAction(
-          label: unread ? 'card.markRead'.tr() : 'card.markUnread'.tr(),
-        ): onToggleRead,
-      },
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: EdgeInsets.all(spacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExcludeSemantics(
-                  child: AnimatedOpacity(
-                    // The open card stays at full strength while you read it
-                    // (wireframe "Notice opened"); it fades once closed.
-                    opacity: unread || expanded ? 1 : _readOpacity,
-                    duration: kThemeAnimationDuration,
+    // MergeSemantics: one screen-reader node per card, carrying the label
+    // below AND the InkWell's tap action (otherwise the tap lands on a
+    // separate, unlabelled node).
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        expanded: expanded,
+        label: unread
+            ? 'card.unreadLabel'.tr(namedArgs: {'title': title, 'meta': meta})
+            : 'card.readLabel'.tr(namedArgs: {'title': title, 'meta': meta}),
+        hint: expanded ? 'card.collapseHint'.tr() : 'card.expandHint'.tr(),
+        customSemanticsActions: {
+          CustomSemanticsAction(
+            label: unread ? 'card.markRead'.tr() : 'card.markUnread'.tr(),
+          ): onToggleRead,
+        },
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: EdgeInsets.all(spacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ExcludeSemantics(
                     child: _Header(
                       notice: notice,
                       title: title,
                       meta: meta,
                       unread: unread,
+                      // The open card stays at full strength while you read it
+                      // (wireframe "Notice opened"); it fades once closed.
                       emphasized: unread || expanded,
                     ),
                   ),
-                ),
-                AnimatedSize(
-                  duration: kThemeAnimationDuration,
-                  curve: Curves.easeOutCubic,
-                  alignment: Alignment.topCenter,
-                  child: expanded
-                      ? _Body(
-                          text: notice.body.resolve(languageCode),
-                          footer: footer,
-                        )
-                      : const SizedBox(width: double.infinity),
-                ),
-              ],
+                  AnimatedSize(
+                    duration: kThemeAnimationDuration,
+                    curve: Curves.easeOutCubic,
+                    alignment: Alignment.topCenter,
+                    child: expanded
+                        ? _Body(
+                            text: notice.body.resolve(languageCode),
+                            footer: footer,
+                          )
+                        : const SizedBox(width: double.infinity),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -119,6 +118,8 @@ class _Header extends StatelessWidget {
   /// Full-strength text: unread, or read but open.
   final bool emphasized;
 
+  static const double _readOpacity = 0.55;
+
   @override
   Widget build(BuildContext context) {
     final spacing = context.spacing;
@@ -128,7 +129,13 @@ class _Header extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CategoryIconTile(category: notice.category),
+        // Only the decorative tile fades by opacity; the text fades by
+        // colour and weight so it still meets 4.5:1 contrast.
+        AnimatedOpacity(
+          opacity: emphasized ? 1 : _readOpacity,
+          duration: kThemeAnimationDuration,
+          child: CategoryIconTile(category: notice.category),
+        ),
         SizedBox(width: spacing.md),
         Expanded(
           child: Column(

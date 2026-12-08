@@ -38,7 +38,7 @@ class CategoryIconTile extends StatelessWidget {
         child: Icon(
           category.icon,
           size: spacing.iconGlyph,
-          color: Theme.of(context).colorScheme.primary,
+          color: context.appColors.brandIcon,
         ),
       ),
     );

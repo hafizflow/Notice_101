@@ -15,11 +15,11 @@ abstract final class Palette {
 
   // Light theme support colours.
   static const Color white = Color(0xFFFFFFFF);
-  static const Color primaryDeep = Color(
-    0xFF0E7490,
-  ); // primary text on white, 5.4:1
+  // One step darker than the brand cyan: white text on it is 5.4:1 (the
+  // brand #0891B2 gives 3.7:1, below WCAG AA for normal text).
+  static const Color primaryDeep = Color(0xFF0E7490);
   static const Color inkMuted = Color(0xFF5B6B76);
-  static const Color inkFaded = Color(0xFF9AA6AE);
+  static const Color inkFaded = Color(0xFF6B7780); // 4.6:1 on white
   static const Color outline = Color(0xFFDDE3EC);
   static const Color skeletonBase = Color(0xFFE1E5EE);
   static const Color skeletonHighlight = Color(0xFFF2F4F8);
@@ -34,7 +34,7 @@ abstract final class Palette {
   static const Color darkTint = Color(0xFF123A45);
   static const Color darkText = Color(0xFFE6F1F4);
   static const Color darkTextMuted = Color(0xFF9DB0B8);
-  static const Color darkTextFaded = Color(0xFF627780);
+  static const Color darkTextFaded = Color(0xFF8095A0); // 5.6:1 on surface
   static const Color darkOutline = Color(0xFF24404A);
   static const Color darkSkeletonBase = Color(0xFF1A3039);
   static const Color darkSkeletonHighlight = Color(0xFF26414B);
