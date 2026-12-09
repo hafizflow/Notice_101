@@ -53,3 +53,6 @@ app.*.map.json
 .flutter-plugins
 # Personal interview prep, intentionally not part of the submission.
 docs/INTERVIEW_NOTES.md
+
+# Local git bundles (backups), never part of the project
+*.bundle
