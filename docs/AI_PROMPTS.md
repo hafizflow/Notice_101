@@ -1,8 +1,10 @@
 # AI usage log
 
-Every prompt I gave the AI assistant (Claude Code, model Claude Opus 5.5), in order and verbatim,
-with a one-line note on what it produced. Follow-up prompts typed between the main prompts are
+Every prompt I gave the AI assistant (Claude Code for prompts 1–14, then the Cursor agent for 15 onward),
+in order and verbatim, with a one-line note on what it produced. Two entries (11 and 13) were long
+pasted texts, the brief and an audit template, and are summarised in square brackets instead. Follow-up prompts typed between the main prompts are
 logged too (numbered like `1a`).
+
 
 Standing instructions for the assistant live in [`CLAUDE.md`](../CLAUDE.md).
 
@@ -241,3 +243,85 @@ Can you complete the fixes one by one.
 (reopens the card and keeps it visible under the Unread filter) with 2 tests that fail without the
 fix; README now states the Flutter version requirement and that `?filter=unread` is supported but
 unused; this log. Screenshots and the recording need a device and are still open.
+
+## Prompt 15 — Error state despite having internet (2026-12-09)
+
+```
+I have internet but still see this
+```
+(Attached: simulator screenshot of the "Couldn't load notices" error view.)
+
+**Produced:** root cause found with a temporary probe: connectivity_plus returned `[none]` on the iOS
+simulator while the Mac was online, so `ConnectivityInterceptor` rejected every request. `isOnline` now
+double-checks a `none` with a 3 s DNS lookup, so airplane mode still shows the Error state.
+
+## Prompt 16 — Skeleton on Retry (2026-12-09)
+
+```
+I open the app when there is no internet. And the internet come and I tap retry. After 1-2 second I see the data. But if there is internet I want the shimmer when tap retry
+```
+
+**Produced:** root cause: Riverpod keeps the previous error on the state while a retry loads, and
+`_NoticesBody` checked `hasError` before loading, so the Error view stayed up instead of the skeleton.
+Loading is now checked first. Added a widget test (failed before the fix) for Retry showing the skeleton.
+
+## Prompt 17 — Skeleton on Retry while offline (2026-12-09)
+
+```
+If there are no internet tapping the retry button won't show the shimmer
+```
+
+**Produced:** offline the request fails in milliseconds, so the loading state was never visible.
+`retry()` now keeps the skeleton for at least `AppConfig.minRetryLoading` (800 ms; overlaps a slow
+load rather than adding to it; zero in tests). Added a widget test and a `config` param on the test helper.
+
+## Prompt 18 — Audit: failed save rolls back kindly (2026-12-09)
+
+```
+A failed save rolls back kindly: the item becomes unread again and a snackbar offers Retry. No raw error.
+
+Is this task applied properly, if not do this
+```
+
+**Produced:** an audit of the rollback path (controller, actions, strings, tests) against this brief line.
+It is implemented correctly, so no code changed. One note: Flutter 3.29+ snackbars with an action persist
+until dismissed (`persist` defaults to true when `action != null`).
+
+## Prompt 19 — README, analyze and format, AI log (2026-12-09)
+
+```
+flutter analyze clean, code formatted.
+README: how to run, key decisions, what you cut, and what you would do with more time.
+AI usage log in the README: All prompts in a file one by one.
+
+can you do this 3 task properly
+```
+
+**Produced:** confirmed `flutter analyze` (no issues) and `dart format` (0 changes). Brought the README up
+to date: test count 114, the DNS connectivity check and Retry skeleton as key decisions, the
+reachability item under "more time", and an AI usage index table. Marked the two non-verbatim log entries.
+
+## Prompt 20 — Is the Mock API made properly? (2026-12-09)
+
+```
+Mock API
+You do not need a real server. Build a small fake API that answers after about half a second, so your loading state is visible.
+Use a Dio mock adapter or a plain fake class, whichever you prefer.
+Call Returns Notes
+GET /notices 200 with { server_time, notices: [...] } All notices
+GET /notices?filter=unread 200 with the same shape Only notices with is_read: false
+POST /notices/{id}/read 200 with { id, is_read: true } Marks one notice as read
+POST /notices/read-all 200 with { updated: <count> } Marks all notices as read
+
+is this thing properly made in my project. Just tell me
+```
+
+**Produced:** a read-only check of `MockApiAdapter` against the brief's four calls. All match; no code changed.
+
+## Prompt 21 — Commit message (2026-12-09)
+
+```
+give me a short and effective commit message
+```
+
+**Produced:** one commit message covering the uncommitted connectivity and Retry-skeleton fixes plus docs.

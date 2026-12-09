@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:notice_101/core/config/app_config.dart';
 import 'package:notice_101/core/l10n/app_locales.dart';
 import 'package:notice_101/features/notices/domain/notice_category.dart';
 import 'package:notice_101/features/notices/domain/notice_failure.dart';
@@ -89,6 +90,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Title a'), findsOneWidget);
     expect(repo.fetchCalls, 2);
+  });
+
+  testWidgets('Retry from the Error state shows the skeleton while loading', (
+    tester,
+  ) async {
+    final repo = sampleRepo()..failNextFetch = const NetworkFailure();
+    await pumpNoticeApp(tester, repo);
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+
+    repo.fetchGate = Completer<void>();
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+
+    expect(find.byKey(const Key('notices-skeleton')), findsOneWidget);
+    expect(find.text("Couldn't load notices"), findsNothing);
+
+    repo.fetchGate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('Title a'), findsOneWidget);
+  });
+
+  testWidgets('Retry that fails instantly still shows the skeleton briefly', (
+    tester,
+  ) async {
+    // Offline: the request fails at once. The tap must still look alive.
+    const config = AppConfig(); // default minRetryLoading: 800 ms
+    final repo = sampleRepo()..failNextFetch = const NetworkFailure();
+    await pumpNoticeApp(tester, repo, config: config);
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+
+    repo.failNextFetch = const NetworkFailure();
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('notices-skeleton')), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('notices-skeleton')), findsNothing);
+    expect(find.text("Couldn't load notices"), findsOneWidget);
   });
 
   testWidgets('tap expands in place and marks read; tap again collapses', (

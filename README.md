@@ -54,7 +54,7 @@ release builds.
 
 | State | How |
 |---|---|
-| **Loading** (skeleton) | Launch the app, or Retry from the error view. Every load waits **5 s** (`AppConfig.getDelay`). |
+| **Loading** (skeleton) | Launch the app, or Retry from the error view. Every load waits **5 s** (`AppConfig.getDelay`). Retry always shows the skeleton for at least 0.8 s (`AppConfig.minRetryLoading`), even if the request fails at once because you are offline. |
 | **Notices** | Wait for the load. 12 notices, 6 unread. |
 | **Notice opened** | Tap a card. It expands in place and the badge counts down at once. Tap again to close. |
 | **Save failed (rollback)** | Debug sheet → *Fail next save* → tap an unread notice. It goes back to unread and closed, and a snackbar says *Couldn't mark as read* with **RETRY**. The switch resets after one failure. |
@@ -196,8 +196,14 @@ Each links to the longer reasoning in [docs/PLAN.md](docs/PLAN.md) section 2 whe
   in the Mock API section; the States requirement is explicit and testable, so loads take 5 s.
   Saves are short so the optimistic update is what you notice. Both live in `AppConfig`.
 - **"Turn off the internet" works with a mocked API** (A3): `ConnectivityInterceptor` rejects
-  requests with a connection error when connectivity_plus reports no network. Caveat: it checks the
-  network interface, not real reachability.
+  requests with a connection error when the device is offline. connectivity_plus only reports
+  whether a network interface is up, and it wrongly said `none` on the iOS simulator while the Mac
+  was online (every load then failed). So a `none` is double-checked with a 3 s DNS lookup before
+  the device counts as offline; airplane mode still fails the lookup.
+- **Retry always looks alive.** Offline, a request fails in milliseconds and the skeleton would
+  flash by unseen. `retry()` holds the skeleton for at least `minRetryLoading` (0.8 s); the time
+  overlaps a slow load instead of adding to it. The screen also checks "loading" before "error",
+  because Riverpod keeps the previous error on the state while a retry runs.
 - **Errors cross layers as types.** `AppException.fromDio` is the only place that knows Dio;
   the repository maps it to the sealed `NoticeFailure` (network / server / unknown), and the UI
   shows only translated strings. Malformed JSON becomes `UnknownFailure`.
@@ -243,7 +249,7 @@ Each links to the longer reasoning in [docs/PLAN.md](docs/PLAN.md) section 2 whe
 
 ## Testing
 
-`flutter test` runs 111 tests, with no network:
+`flutter test` runs 114 tests, with no network:
 
 | Area | File(s) |
 |---|---|
@@ -278,14 +284,35 @@ is testable) and a frozen `Clock`.
 - Pagination and "new notices" push (FCM) with an in-app banner.
 - Golden tests per state on a pinned font, run in CI.
 - An integration test (`integration_test`) for the 30-second demo path on a real device.
-- A reachability check (HEAD to a known host) instead of interface-level connectivity.
+- A real reachability check (HEAD to the API host, with the result cached) instead of
+  interface-level connectivity plus a DNS lookup. The DNS check has no unit test, because it needs
+  the real network.
 - Localized `published_at` from the server in the user's time zone, plus a "today / earlier"
   section header.
 
 ## AI usage
 
-All prompts, in order and verbatim, with what each produced: [docs/AI_PROMPTS.md](docs/AI_PROMPTS.md).
-Standing instructions for the assistant: [CLAUDE.md](CLAUDE.md).
+Every prompt I gave the assistant, one by one, in order, each with a note on what it produced:
+**[docs/AI_PROMPTS.md](docs/AI_PROMPTS.md)**. Standing instructions for the assistant:
+[CLAUDE.md](CLAUDE.md).
+
+| # | Prompt | Result |
+|---|---|---|
+| 1, 1a | Read the brief, plan, approve | `docs/PLAN.md`: 49 requirement IDs, 20 decisions |
+| 2, 2a | Scaffold and core | theme, l10n, router, config, debug switches |
+| 3 | Data layer and mock API | Dio adapter, repository, read-state store |
+| 4 | State management | optimistic controller, rollback, double-tap guard |
+| 5 | UI | the screen with loading, empty and error states |
+| 6 | Bonus | category chips, swipe with undo, attachment chip |
+| 7 | Polish and deliverables | README, CI, accessibility |
+| 8–14 | Reviews, audits and fixes | strict review, interview notes, submission audits |
+| 15 | Error state with internet | connectivity check confirmed with a DNS lookup |
+| 16, 17 | Skeleton on Retry | loading checked before error; minimum 0.8 s skeleton |
+| 18 | Audit of the failed-save rollback | already correct, no code change |
+| 19 | README, analyze and format, AI log | this section and the log |
+
+The assistant wrote most of the code and I reviewed it. Prompts 11 and 13 were long pasted texts (the
+brief and an audit template). Their entries in the log are summaries, and are marked as such.
 
 ## Screenshots
 

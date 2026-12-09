@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:notice_101/core/config/app_config.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notice_failure.dart';
 import 'package:notice_101/features/notices/domain/notice_repository.dart';
@@ -28,7 +29,10 @@ void main() {
       testNotice('c', isRead: true),
     ]);
     container = ProviderContainer.test(
-      overrides: [noticeRepositoryProvider.overrideWithValue(repo)],
+      overrides: [
+        noticeRepositoryProvider.overrideWithValue(repo),
+        appConfigProvider.overrideWithValue(AppConfig.instant),
+      ],
     );
     await container.read(noticesControllerProvider.future);
   });
@@ -251,7 +255,10 @@ void main() {
       final failing = FakeNoticeRepository([testNotice('a')])
         ..failNextFetch = const NetworkFailure();
       final c = ProviderContainer.test(
-        overrides: [noticeRepositoryProvider.overrideWithValue(failing)],
+        overrides: [
+          noticeRepositoryProvider.overrideWithValue(failing),
+          appConfigProvider.overrideWithValue(AppConfig.instant),
+        ],
       );
       await expectLater(
         c.read(noticesControllerProvider.future),

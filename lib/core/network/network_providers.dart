@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -30,13 +33,31 @@ MockApiAdapter mockApiAdapter(Ref ref) {
 }
 
 /// "Am I online?" as a function, so tests can flip it.
+///
+/// connectivity_plus only says whether a network interface is up, and it can
+/// wrongly report `none` (seen on the iOS simulator while the Mac is online,
+/// and behind some VPNs). So a `none` is double-checked with a real DNS
+/// lookup before we call the device offline. Airplane mode still fails the
+/// lookup quickly, so the brief's "turn off internet" check keeps working.
 @Riverpod(keepAlive: true)
 Future<bool> Function() isOnline(Ref ref) {
   final connectivity = Connectivity();
   return () async {
     final results = await connectivity.checkConnectivity();
-    return results.any((r) => r != ConnectivityResult.none);
+    if (results.any((r) => r != ConnectivityResult.none)) return true;
+    return _canResolveHost();
   };
+}
+
+Future<bool> _canResolveHost() async {
+  try {
+    final addresses = await InternetAddress.lookup('example.com')
+        .timeout(const Duration(seconds: 3));
+    return addresses.isNotEmpty;
+  } on Object {
+    // SocketException (no route / DNS failure) or TimeoutException.
+    return false;
+  }
 }
 
 @Riverpod(keepAlive: true)

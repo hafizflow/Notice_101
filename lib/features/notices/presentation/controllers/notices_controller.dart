@@ -1,3 +1,4 @@
+import 'package:notice_101/core/config/app_config.dart';
 import 'package:notice_101/core/config/no_retry.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/domain/notice_failure.dart';
@@ -42,10 +43,16 @@ class NoticesController extends _$NoticesController {
   }
 
   /// Retry from the Error state: shows the skeleton again, then the result.
+  /// The skeleton stays at least `minRetryLoading`, so a request that fails
+  /// instantly (offline) still gives visible feedback for the tap.
   Future<void> retry() async {
     state = const AsyncLoading();
     final generation = ++_fetchGeneration;
+    final minimum = Future<void>.delayed(
+      ref.read(appConfigProvider).minRetryLoading,
+    );
     final result = await AsyncValue.guard(_repository.fetchNotices);
+    await minimum;
     if (!ref.mounted || generation != _fetchGeneration) return;
     state = result.whenData(_overlayPending);
   }

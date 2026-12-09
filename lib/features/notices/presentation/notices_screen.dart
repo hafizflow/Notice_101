@@ -76,6 +76,10 @@ class _NoticesBody extends ConsumerWidget {
       }
       return _NoticeList(actions: actions);
     }
+    // Loading wins over error: Riverpod keeps the previous error on the state
+    // while a retry runs, and checking hasError first left the Error view up
+    // for the whole load instead of showing the skeleton.
+    if (state.isLoading) return const NoticesSkeleton();
     if (state.hasError) {
       return StateView(
         icon: Icons.warning_amber_rounded,

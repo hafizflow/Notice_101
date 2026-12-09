@@ -9,12 +9,14 @@ class AppConfig {
     this.baseUrl = 'https://mock.notice101.local',
     this.getDelay = const Duration(seconds: 5),
     this.postDelay = const Duration(milliseconds: 600),
+    this.minRetryLoading = const Duration(milliseconds: 800),
   });
 
   /// Zero delays, for tests.
   static const AppConfig instant = AppConfig(
     getDelay: Duration.zero,
     postDelay: Duration.zero,
+    minRetryLoading: Duration.zero,
   );
 
   /// Never reached over the network: the mock adapter answers every request.
@@ -27,6 +29,11 @@ class AppConfig {
 
   /// POST delay. Short, so the optimistic update is the thing you notice.
   final Duration postDelay;
+
+  /// Least time the skeleton stays up after tapping Retry. While offline the
+  /// request fails in milliseconds, and without this the tap would look like
+  /// it did nothing. It is not added on top of a slow load: the two overlap.
+  final Duration minRetryLoading;
 }
 
 @Riverpod(keepAlive: true)
