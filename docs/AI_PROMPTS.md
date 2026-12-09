@@ -181,3 +181,34 @@ Walk me through the project file by file, in dependency order. For each file: wh
 **Produced:** `docs/INTERVIEW_NOTES.md` (git-ignored, not committed): a 60-second pitch, every file
 in dependency order with what/why/one interview Q&A, the 10 hardest questions on optimistic
 update + rollback, the mock adapter and layering, and likely follow-ups.
+
+## Prompt 10 — Job-fit and submission audit (2026-12-09)
+
+```
+Junior Product Engineer (Flutter) at 10 Minute School: I pasted the full job description (Flutter/Dart, Riverpod preferred, REST/JSON/local persistence, Git, responsible AI use, clean architecture as a nice-to-have).
+
+I give you the job description and assignment for the job placement. Please check my project if everything is right and also check this match all the critariya so that i have a good chance to get into the next round
+```
+
+**Produced:** an audit of the repo against the brief and the job description. Re-ran analyze (clean),
+format (clean) and all 111 tests (pass). Findings: the code meets every Must have and all three bonus
+items; the open items are submission hygiene (no screenshots or 30 s recording, a stray
+`notice_101.bundle` and a non-conventional last commit, uncommitted `pubspec` change, no git remote).
+
+## Prompt 11 — Check every feature in the brief (2026-12-09)
+
+```
+[Pasted the full Notice 101 brief and mock data.]
+
+Just take a look in my project. Check every asking feature in the assignment completed perfectly or not.
+```
+
+**Produced:** a feature-by-feature checklist against the brief (all features done; analyze, format and 111 tests pass) and five problems: missing screenshots/recording, docs ignored by git, uncommitted pubspec change, brief's 0.5 s vs 5 s conflict, minor stack deviations.
+
+## Prompt 12 — Fix the problems (2026-12-09)
+
+```
+can you fix the problem one by one
+```
+
+**Produced:** restored `docs/` tracking, committed the pubspec SDK bump, documented the 0.5 s vs 5 s brief conflict in the README, then screenshots/recording.
