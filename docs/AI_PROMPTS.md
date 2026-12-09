@@ -341,3 +341,12 @@ Please make sure this "A failed save rolls back kindly: the item becomes unread 
 ```
 
 **Produced:** failed saves now hold the optimistic state for `minOptimisticVisible` (600 ms) before rolling back, so the card and count no longer flash. The snackbar is shown before the screen-reader announcement, which is now fire-and-forget so it can't block it.
+
+## Prompt 24 — README screenshot layout (2026-12-09)
+
+```
+This is my other project readme. Just follow how the image align in that readme and make my own readme like that. I will provide you the image '/Users/hafiz/Desktop/image'. My readm's other things should be same as before
+```
+(The pasted text was another project's README, summarised here: a centred 4-column HTML table of 200px screenshots.)
+
+**Produced:** copied the 8 screenshots into `docs/screenshots/` and replaced the README Screenshots section with a centred 4×2 HTML table with captions. Nothing else in the README changed.

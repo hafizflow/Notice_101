@@ -316,19 +316,19 @@ brief and an audit template). Their entries in the log are summaries, and are ma
 
 ## Screenshots
 
-All taken on one phone. *(Seven of the nine images and the recording are still to be added under
-`docs/screenshots/`.)*
+All taken on one iPhone.
 
-| Notices | Notice opened | Save failed |
-|---|---|---|
-| ![Notices](docs/screenshots/notices.png) | ![Notice opened](docs/screenshots/notice_opened.png) | ![Save failed](docs/screenshots/save_failed.png) |
-
-| Loading | Empty | Error |
-|---|---|---|
-| ![Loading](docs/screenshots/loading.png) | ![Empty](docs/screenshots/empty.png) | ![Error](docs/screenshots/error.png) |
-
-| Caught up | Dark mode | Bangla |
-|---|---|---|
-| ![Caught up](docs/screenshots/caught_up.png) | ![Dark mode](docs/screenshots/dark.png) | ![Bangla](docs/screenshots/bangla.png) |
-
-Screen recording (30 s): *placeholder*, `docs/screenshots/demo.mp4`.
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/loading.png" width="200" alt="Loading"/><br/><sub>Loading</sub></td>
+    <td align="center"><img src="docs/screenshots/notice_opened.png" width="200" alt="Notice opened"/><br/><sub>Notice opened</sub></td>
+    <td align="center"><img src="docs/screenshots/swipe_mark_unread.png" width="200" alt="Swipe: mark unread"/><br/><sub>Swipe: mark unread</sub></td>
+    <td align="center"><img src="docs/screenshots/caught_up.png" width="200" alt="All caught up"/><br/><sub>All caught up</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/error.png" width="200" alt="Error with Retry"/><br/><sub>Error with Retry</sub></td>
+    <td align="center"><img src="docs/screenshots/debug_switches.png" width="200" alt="Debug switches"/><br/><sub>Debug switches</sub></td>
+    <td align="center"><img src="docs/screenshots/dark.png" width="200" alt="Dark mode"/><br/><sub>Dark mode</sub></td>
+    <td align="center"><img src="docs/screenshots/dark_debug.png" width="200" alt="Dark, Unread + General"/><br/><sub>Dark, Unread + General</sub></td>
+  </tr>
+</table>
