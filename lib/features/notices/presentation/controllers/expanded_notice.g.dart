@@ -56,7 +56,7 @@ final class ExpandedNoticeIdProvider
   }
 }
 
-String _$expandedNoticeIdHash() => r'dc721d22192f6d033a26f929dffa2c87de222538';
+String _$expandedNoticeIdHash() => r'67c50437b202ed9a07a9309a84724ccd72724199';
 
 /// The one notice that is open, or null.
 ///

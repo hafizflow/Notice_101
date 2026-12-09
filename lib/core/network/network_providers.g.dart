@@ -55,11 +55,23 @@ final class MockApiAdapterProvider
 String _$mockApiAdapterHash() => r'253b5c1686eac7f2f19d9aebbc95d726e1ef5fe6';
 
 /// "Am I online?" as a function, so tests can flip it.
+///
+/// connectivity_plus only says whether a network interface is up, and it can
+/// wrongly report `none` (seen on the iOS simulator while the Mac is online,
+/// and behind some VPNs). So a `none` is double-checked with a real DNS
+/// lookup before we call the device offline. Airplane mode still fails the
+/// lookup quickly, so the brief's "turn off internet" check keeps working.
 
 @ProviderFor(isOnline)
 final isOnlineProvider = IsOnlineProvider._();
 
 /// "Am I online?" as a function, so tests can flip it.
+///
+/// connectivity_plus only says whether a network interface is up, and it can
+/// wrongly report `none` (seen on the iOS simulator while the Mac is online,
+/// and behind some VPNs). So a `none` is double-checked with a real DNS
+/// lookup before we call the device offline. Airplane mode still fails the
+/// lookup quickly, so the brief's "turn off internet" check keeps working.
 
 final class IsOnlineProvider
     extends
@@ -70,6 +82,12 @@ final class IsOnlineProvider
         >
     with $Provider<Future<bool> Function()> {
   /// "Am I online?" as a function, so tests can flip it.
+  ///
+  /// connectivity_plus only says whether a network interface is up, and it can
+  /// wrongly report `none` (seen on the iOS simulator while the Mac is online,
+  /// and behind some VPNs). So a `none` is double-checked with a real DNS
+  /// lookup before we call the device offline. Airplane mode still fails the
+  /// lookup quickly, so the brief's "turn off internet" check keeps working.
   IsOnlineProvider._()
     : super(
         from: null,
@@ -104,7 +122,7 @@ final class IsOnlineProvider
   }
 }
 
-String _$isOnlineHash() => r'45094c810a383026b77559427375571a66f5b32e';
+String _$isOnlineHash() => r'8840c8424f64287c8d14513de022f662033e2fc2';
 
 @ProviderFor(dio)
 final dioProvider = DioProvider._();
