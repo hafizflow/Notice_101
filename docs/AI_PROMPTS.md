@@ -350,3 +350,11 @@ This is my other project readme. Just follow how the image align in that readme 
 (The pasted text was another project's README, summarised here: a centred 4-column HTML table of 200px screenshots.)
 
 **Produced:** copied the 8 screenshots into `docs/screenshots/` and replaced the README Screenshots section with a centred 4×2 HTML table with captions. Nothing else in the README changed.
+
+## Prompt 25 — Add demo video (2026-12-09)
+
+```
+'/Users/hafiz/Downloads/video.mp4' want to upload this video as per requirement
+```
+
+**Produced:** copied the screen recording to `docs/demo.mp4` (the brief's screen-recording deliverable) and linked it from the README Screenshots section.
