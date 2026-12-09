@@ -128,6 +128,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('New'), findsOneWidget);
     expect(repo.markReadCalls, ['a', 'a']);
+    expect(find.text('Body of a'), findsOneWidget, reason: 'retry reopens it');
+  });
+
+  testWidgets('Retry under the Unread filter keeps the card on screen', (
+    tester,
+  ) async {
+    final repo = sampleRepo()..failNextSave = const ServerFailure(500);
+    await pumpNoticeApp(tester, repo);
+
+    await tester.tap(find.text('Unread 2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title a'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('RETRY'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Title a'), findsOneWidget);
+    expect(find.text('Body of a'), findsOneWidget);
   });
 
   testWidgets('mark all read failure has its own message', (tester) async {

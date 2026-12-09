@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,8 +33,15 @@ class NoticeActions {
         .read(expandedNoticeIdProvider.notifier)
         .toggle(notice.id);
     if (!opened || notice.isRead) return;
+    await _readOpened(notice);
+  }
+
+  /// The "read" half of a tap on an open card. Retry runs it again after a
+  /// rollback, so keepVisible must be part of it: otherwise the Unread
+  /// filter would drop the card as soon as the retry succeeds.
+  Future<void> _readOpened(Notice notice) {
     _ref.read(noticeFilterProvider.notifier).keepVisible(notice.id);
-    await _markRead(notice);
+    return _markRead(notice);
   }
 
   Future<void> _markRead(Notice notice) async {
@@ -56,7 +65,11 @@ class NoticeActions {
     _showFailure(
       messenger,
       'feedback.markReadFailed'.tr(),
-      onRetry: () => _markRead(notice),
+      onRetry: () {
+        // The rollback closed the card; Retry redoes the whole tap.
+        _ref.read(expandedNoticeIdProvider.notifier).open(notice.id);
+        unawaited(_readOpened(notice));
+      },
     );
   }
 

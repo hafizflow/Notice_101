@@ -18,6 +18,9 @@ class ExpandedNoticeId extends _$ExpandedNoticeId {
     return state == id;
   }
 
+  /// Opens [id] (closing any other), used when Retry redoes a tap.
+  void open(String id) => state = id;
+
   /// Closes [id] if it is the open one (used by rollback).
   void collapse(String id) {
     if (state == id) state = null;
