@@ -316,7 +316,11 @@ brief and an audit template). Their entries in the log are summaries, and are ma
 
 ## Screenshots
 
-All taken on one iPhone. Screen recording of the demo path: [docs/demo.mp4](docs/demo.mp4).
+All taken on one iPhone. Screen recording of the demo path: 
+
+https://github.com/user-attachments/assets/3fb28d1a-cab6-41da-9204-69961ec97e3c
+
+.
 
 <table align="center">
   <tr>
