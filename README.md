@@ -369,7 +369,9 @@ brief and an audit template). Their entries in the log are summaries, and are ma
 All taken on one iPhone.
 
 **30-second screen recording** (demo path above):
-<https://github.com/user-attachments/assets/3fb28d1a-cab6-41da-9204-69961ec97e3c>
+https://github.com/user-attachments/assets/4e52eaba-062f-4123-91c2-74b812b938b6
+
+
 
 <table align="center">
   <tr>
