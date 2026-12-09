@@ -22,8 +22,9 @@ offers Retry. English and Bangla, light and dark.
 
 ## How to run
 
-Requirements: Flutter **3.50.2** stable (Dart 3.14.2), an Android emulator/device or the iOS
-simulator.
+Requirements: Flutter **3.50.2** stable (Dart 3.14.2) or newer, an Android emulator/device or the
+iOS simulator. The project uses the `material_ui` package, so older Flutter versions will not
+resolve the SDK constraint (`^3.14.2`).
 
 ```bash
 flutter --version          # 3.50.2 • channel stable
@@ -132,6 +133,8 @@ domain imports no Flutter/Dio/JSON, and only `palette.dart` contains colour lite
 
 - Implemented as a Dio `HttpClientAdapter`, so requests go through the real Dio stack
   (interceptors, status codes, JSON). Pointing at a real server means removing one line.
+- The app filters Unread on the client, so it never calls `GET /notices?filter=unread`; the mock,
+  data source and repository still support it (covered by tests).
 - Seed: `assets/mock/notices.json`, 12 fictional notices in English and Bangla. The brief's 5 are
   kept verbatim (with the PDF's broken Bangla characters fixed) plus 7 more.
 - Read flags live in memory in the mock; the next GET reflects a successful POST.
@@ -286,7 +289,8 @@ Standing instructions for the assistant: [CLAUDE.md](CLAUDE.md).
 
 ## Screenshots
 
-All taken on one phone. *(Placeholders: add the images under `docs/screenshots/`.)*
+All taken on one phone. *(Seven of the nine images and the recording are still to be added under
+`docs/screenshots/`.)*
 
 | Notices | Notice opened | Save failed |
 |---|---|---|

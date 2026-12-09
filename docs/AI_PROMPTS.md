@@ -211,4 +211,33 @@ Just take a look in my project. Check every asking feature in the assignment com
 can you fix the problem one by one
 ```
 
-**Produced:** restored `docs/` tracking, committed the pubspec SDK bump, documented the 0.5 s vs 5 s brief conflict in the README, then screenshots/recording.
+**Produced:** restored `docs/` tracking, committed the pubspec SDK bump, documented the 0.5 s vs 5 s brief conflict in the README, added 2 of the 9 screenshots. The
+recording and the other screenshots are still to do (needs a device).
+
+## Prompt 13 — Complete assignment audit (2026-12-09)
+
+```
+[Pasted "Notice 101 – Complete Assignment Audit": act as a senior Flutter engineer and strict evaluator;
+audit the existing project against the original assignment without modifying files. Cover every
+requirement (core functionality, optimistic updates and rollback, mock API and repository, UI states,
+technology requirements, deliverables), inspect every file in lib/, trace UI -> provider -> repository ->
+mock API -> storage, hunt for bugs and race conditions, run pub get / build_runner / format / analyze /
+test, and produce a report with sections A-I (overall score, requirement checklist, critical problems,
+incomplete features, architecture, UI/UX, testing results, submission checklist, prioritized action plan).
+Be strict; do not invent problems; do not modify any files.]
+```
+
+**Produced:** the audit report: 86/100, all automated checks green (111 tests), and a prioritized plan.
+Findings: stray `notice_101.bundle`, Retry after rollback not reopening the card, missing screenshots
+and recording, placeholder README text. The full pasted text was not stored here (very long).
+
+## Prompt 14 — Complete the fixes (2026-12-09)
+
+```
+Can you complete the fixes one by one.
+```
+
+**Produced:** removed the committed git bundle and ignored `*.bundle`; Retry now redoes the whole tap
+(reopens the card and keeps it visible under the Unread filter) with 2 tests that fail without the
+fix; README now states the Flutter version requirement and that `?filter=unread` is supported but
+unused; this log. Screenshots and the recording need a device and are still open.
