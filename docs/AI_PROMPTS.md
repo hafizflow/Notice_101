@@ -325,3 +325,19 @@ give me a short and effective commit message
 ```
 
 **Produced:** one commit message covering the uncommitted connectivity and Retry-skeleton fixes plus docs.
+
+## Prompt 22 — Empty state check (2026-12-09)
+
+```
+Comment out the Mock API response to trigger the empty state. check this done or not ?
+```
+
+**Produced:** confirmed it is done through `DebugSwitches.forceEmpty` (PLAN A4), not literal commenting; no code changed.
+
+## Prompt 23 — Failed-save rollback offline (2026-12-09)
+
+```
+Please make sure this "A failed save rolls back kindly: the item becomes unread again and a snackbar offers Retry. No raw error." work properly. Now I see when there is no internet after the notification load. If I tap any notification it don't expend. And very first expend the unexpend happend for the clicked notification. Also the read number change and unchange very quickly. All this happen where there is no internet. Also see no snackbar
+```
+
+**Produced:** failed saves now hold the optimistic state for `minOptimisticVisible` (600 ms) before rolling back, so the card and count no longer flash. The snackbar is shown before the screen-reader announcement, which is now fire-and-forget so it can't block it.

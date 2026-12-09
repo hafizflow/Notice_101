@@ -10,6 +10,7 @@ class AppConfig {
     this.getDelay = const Duration(seconds: 5),
     this.postDelay = const Duration(milliseconds: 600),
     this.minRetryLoading = const Duration(milliseconds: 800),
+    this.minOptimisticVisible = const Duration(milliseconds: 600),
   });
 
   /// Zero delays, for tests.
@@ -17,6 +18,7 @@ class AppConfig {
     getDelay: Duration.zero,
     postDelay: Duration.zero,
     minRetryLoading: Duration.zero,
+    minOptimisticVisible: Duration.zero,
   );
 
   /// Never reached over the network: the mock adapter answers every request.
@@ -34,6 +36,12 @@ class AppConfig {
   /// request fails in milliseconds, and without this the tap would look like
   /// it did nothing. It is not added on top of a slow load: the two overlap.
   final Duration minRetryLoading;
+
+  /// Least time an optimistic change stays on screen before a failed save
+  /// rolls it back. Offline, the request fails in milliseconds, so without
+  /// this the card and the unread count would flash open/closed and the
+  /// failure would be hard to follow.
+  final Duration minOptimisticVisible;
 }
 
 @Riverpod(keepAlive: true)

@@ -55,13 +55,8 @@ class NoticeActions {
 
     // Undo the whole tap, like the wireframe: unread again AND closed.
     _ref.read(expandedNoticeIdProvider.notifier).collapse(notice.id);
-    await SemanticsService.sendAnnouncement(
-      view,
-      'feedback.rolledBackAnnouncement'.tr(
-        args: [notice.title.resolve(languageCode)],
-      ),
-      direction,
-    );
+    // Snackbar first: the announcement is a platform call and must never
+    // be able to hold the visible feedback back.
     _showFailure(
       messenger,
       'feedback.markReadFailed'.tr(),
@@ -71,7 +66,20 @@ class NoticeActions {
         unawaited(_readOpened(notice));
       },
     );
+    _announce(
+      SemanticsService.sendAnnouncement(
+        view,
+        'feedback.rolledBackAnnouncement'.tr(
+          args: [notice.title.resolve(languageCode)],
+        ),
+        direction,
+      ),
+    );
   }
+
+  /// Screen-reader announcement; fire and forget, failures are ignored.
+  void _announce(Future<void> announcement) =>
+      unawaited(announcement.catchError((_) {}));
 
   /// Swipe (or the screen-reader action): flip read/unread, with Undo.
   Future<void> onToggleRead(Notice notice) =>
@@ -131,21 +139,23 @@ class NoticeActions {
 
     final outcome = await save;
     if (outcome is! SaveRolledBack) return;
-    await SemanticsService.sendAnnouncement(
-      view,
-      isRead
-          ? 'feedback.rolledBackAnnouncement'.tr(
-              args: [notice.title.resolve(languageCode)],
-            )
-          : 'feedback.markUnreadFailed'.tr(),
-      direction,
-    );
     _showFailure(
       messenger,
       isRead
           ? 'feedback.markReadFailed'.tr()
           : 'feedback.markUnreadFailed'.tr(),
       onRetry: () => _setRead(notice, isRead: isRead, offerUndo: false),
+    );
+    _announce(
+      SemanticsService.sendAnnouncement(
+        view,
+        isRead
+            ? 'feedback.rolledBackAnnouncement'.tr(
+                args: [notice.title.resolve(languageCode)],
+              )
+            : 'feedback.markUnreadFailed'.tr(),
+        direction,
+      ),
     );
   }
 

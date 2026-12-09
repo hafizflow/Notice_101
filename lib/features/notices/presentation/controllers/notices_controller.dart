@@ -106,6 +106,7 @@ class NoticesController extends _$NoticesController {
       _pending[id] = true;
     }
     _apply({for (final id in changed) id: true});
+    final startedAt = DateTime.now();
 
     try {
       await _repository.markAllRead();
@@ -116,6 +117,7 @@ class NoticesController extends _$NoticesController {
       _apply({for (final n in state.value ?? const <Notice>[]) n.id: true});
       return const SaveSucceeded();
     } on NoticeFailure catch (failure) {
+      await _keepOptimisticVisible(startedAt);
       if (ref.mounted) _apply(snapshot);
       return SaveRolledBack(failure);
     } finally {
@@ -137,6 +139,7 @@ class NoticesController extends _$NoticesController {
     _pending[id] = isRead;
     _apply({id: isRead});
     final markAllSuccessesAtStart = _markAllSuccesses;
+    final startedAt = DateTime.now();
 
     try {
       await (isRead ? _repository.markRead(id) : _repository.markUnread(id));
@@ -146,6 +149,7 @@ class NoticesController extends _$NoticesController {
         // A mark-all landed meanwhile, so the notice IS read on the server.
         return const SaveSucceeded();
       }
+      await _keepOptimisticVisible(startedAt);
       // Revert ONLY this item; anything else that changed meanwhile stays.
       if (ref.mounted) _apply({id: !isRead});
       return SaveRolledBack(failure);
@@ -153,6 +157,15 @@ class NoticesController extends _$NoticesController {
       _inFlight.remove(id);
       _pending.remove(id);
     }
+  }
+
+  /// Holds a rollback until the optimistic state has been visible for
+  /// `minOptimisticVisible`. The in-flight guards stay set meanwhile, so
+  /// extra taps are ignored instead of racing the rollback.
+  Future<void> _keepOptimisticVisible(DateTime startedAt) async {
+    final minimum = ref.read(appConfigProvider).minOptimisticVisible;
+    final left = minimum - DateTime.now().difference(startedAt);
+    if (left > Duration.zero) await Future<void>.delayed(left);
   }
 
   /// Sets read flags on the current list (no-op without data).
