@@ -3,14 +3,36 @@
 A single-screen notice board for students, built for the 10 Minute School Flutter assessment
 ([brief](docs/Assessment_Brief.pdf), [plan and decisions](docs/PLAN.md)).
 
-Unread notices stand out. Tapping a notice opens it in place and marks it read straight away.
-If the save fails, the change rolls back kindly: the notice turns unread again and a snackbar
-offers Retry. English and Bangla, light and dark.
+> Unread notices stand out. Tapping one opens it in place and marks it read straight away. If the
+> save fails, the change rolls back kindly: the notice turns unread again and a snackbar offers
+> **Retry**. English and Bangla, light and dark.
+
+<p align="center">
+  <img src="docs/screenshots/notice_opened.png" width="200" alt="Notice opened"/>
+  <img src="docs/screenshots/loading.png" width="200" alt="Loading skeleton"/>
+  <img src="docs/screenshots/caught_up.png" width="200" alt="All caught up"/>
+  <img src="docs/screenshots/dark.png" width="200" alt="Dark mode"/>
+</p>
+
+## At a glance
+
+| | |
+|---|---|
+| **Platform** | Flutter 3.50.2 stable, Dart 3.14.2 |
+| **State** | flutter_riverpod 3 + riverpod_annotation (`@riverpod` codegen) |
+| **Navigation** | go_router (one route; there is no detail screen) |
+| **Data** | Dio with a mock `HttpClientAdapter`, `assets/mock/notices.json` (12 notices, EN + BN) |
+| **Models** | freezed + json_serializable (generated files are committed) |
+| **Persistence** | shared_preferences (read state survives a restart) |
+| **i18n** | easy_localization, English + Bangla, identical key sets (tested) |
+| **Quality** | `flutter analyze` clean, formatted, **114 tests**, CI on every push |
 
 ## Contents
 
+- [30-second demo path](#30-second-demo-path)
 - [How to run](#how-to-run)
 - [How to trigger each state](#how-to-trigger-each-state)
+- [Brief coverage](#brief-coverage)
 - [Architecture](#architecture)
 - [Mock API contract](#mock-api-contract)
 - [Key decisions](#key-decisions)
@@ -19,6 +41,14 @@ offers Retry. English and Bangla, light and dark.
 - [What I'd do with more time](#what-id-do-with-more-time)
 - [AI usage](#ai-usage)
 - [Screenshots](#screenshots)
+
+## 30-second demo path
+
+1. Launch: the skeleton shows for 5 s, then 12 notices with a **6 unread** badge.
+2. Tap an unread card: it expands in place and the badge drops to 5 at once.
+3. Debug sheet (bug icon) → *Fail next save* → tap another unread card: it rolls back and a snackbar offers **RETRY**.
+4. Tap **Unread**, then **Mark all read**: "You're all caught up".
+5. Switch to **বাং**, then dark mode. Switch airplane mode on and relaunch to see the Error state.
 
 ## How to run
 
@@ -69,6 +99,25 @@ release builds.
 Pull to refresh with notices on screen keeps the list, and a failed refresh shows a snackbar
 instead of the error view. With an empty list there is nothing to keep, so a failed refresh shows
 the error view.
+
+## Brief coverage
+
+| Brief requirement | Where it lives |
+|---|---|
+| Repository over a mock API, 5 s delay | `NoticeRepositoryImpl` over a Dio `MockApiAdapter` |
+| All / Unread chips, unread badge, pull to refresh | `NoticesScreen`, `unreadCountProvider`, `noticeFilterProvider` |
+| Optimistic mark read and Mark all read, with rollback | `NoticesController` returns a sealed `SaveOutcome` |
+| Double-tap protection | in-flight id `Set` plus a mark-all flag |
+| Expand in place, no detail route | `AnimatedSize` card, one route |
+| Read state survives a restart | `ReadStateStore` merged in the repository |
+| Loading, Empty, Error states | skeleton, "No notices yet", error view with Retry |
+| Unread clear without colour | bold title, "New" pill with dot, semantics label |
+| EN + BN, no hard-coded text | easy_localization; key parity test |
+| Colours and spacing from the theme, light + dark | `AppColors` / `AppSpacing` extensions; architecture test |
+| Screens never import data | `test/architecture_test.dart` |
+| Bonus: category chips, swipe with undo, attachment chip | all three done |
+| 3+ commits, analyze clean, formatted | 21 commits; CI runs analyze, format, test |
+| README, AI log, screenshots, recording | this file, `docs/AI_PROMPTS.md`, [Screenshots](#screenshots) |
 
 ## Architecture
 
@@ -310,17 +359,17 @@ Every prompt I gave the assistant, one by one, in order, each with a note on wha
 | 16, 17 | Skeleton on Retry | loading checked before error; minimum 0.8 s skeleton |
 | 18 | Audit of the failed-save rollback | already correct, no code change |
 | 19 | README, analyze and format, AI log | this section and the log |
+| 20–26 | Empty state, rollback checks, screenshots, demo video, README polish | docs and checks |
 
 The assistant wrote most of the code and I reviewed it. Prompts 11 and 13 were long pasted texts (the
 brief and an audit template). Their entries in the log are summaries, and are marked as such.
 
 ## Screenshots
 
-All taken on one iPhone. Screen recording of the demo path: 
+All taken on one iPhone.
 
-https://github.com/user-attachments/assets/3fb28d1a-cab6-41da-9204-69961ec97e3c
-
-.
+**30-second screen recording** (demo path above):
+<https://github.com/user-attachments/assets/3fb28d1a-cab6-41da-9204-69961ec97e3c>
 
 <table align="center">
   <tr>

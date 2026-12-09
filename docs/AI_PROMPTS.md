@@ -358,3 +358,11 @@ This is my other project readme. Just follow how the image align in that readme 
 ```
 
 **Produced:** copied the screen recording to `docs/demo.mp4` (the brief's screen-recording deliverable) and linked it from the README Screenshots section.
+
+## Prompt 26 — Improve README against the brief (2026-12-09)
+
+```
+make the overall readme better accroding to the assignement instruction '/Users/hafiz/Downloads/Assessment Brief.pdf' and make it better /ui-ux-pro-max:design
+```
+
+**Produced:** README gets a hero screenshot row, an "At a glance" stack table, a 30-second demo path, a "Brief coverage" table mapping each requirement to code, and a fixed Screenshots intro (stray "." removed, recording link tidied). Existing sections are unchanged.
