@@ -366,3 +366,35 @@ make the overall readme better accroding to the assignement instruction '/Users/
 ```
 
 **Produced:** README gets a hero screenshot row, an "At a glance" stack table, a 30-second demo path, a "Brief coverage" table mapping each requirement to code, and a fixed Screenshots intro (stray "." removed, recording link tidied). Existing sections are unchanged.
+
+## Prompt 27 — Fix commit author (2026-12-10)
+
+```
+I use my big brother's claude to do a coding assignment. It shows his github in the contributor. Can you replace "Arifur Rahman" commit withh "Hafizur Rahman"
+```
+
+**Produced:** rewrote the local git history so the 8 commits under the other author now use Hafizur Rahman's name and email; files, dates and commit messages unchanged. Force-push left for confirmation.
+
+## Prompt 28 — Force-push the rewritten history (2026-12-10)
+
+```
+yes, force push it
+```
+
+**Produced:** force-pushed the rewritten `main` to GitHub.
+
+## Prompt 29 — Fix name in docs (2026-12-10)
+
+```
+change "Arif" to "Hafizur" in the docs too and push
+```
+
+**Produced:** replaced "Arif" with "Hafizur" in `docs/PLAN.md` and `docs/REVIEW.md`, then committed and pushed.
+
+## Prompt 30 — Commit message (2026-12-10)
+
+```
+give me a commit message
+```
+
+**Produced:** suggested a commit message for the pending prompt log update.
