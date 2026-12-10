@@ -1,6 +1,6 @@
 # Notice 101 — Plan
 
-Status: **approved** by Arif on 2026-12-09 (Prompt 1), including the `intl` dependency.
+Status: **approved** by Hafizur on 2026-12-09 (Prompt 1), including the `intl` dependency.
 Sources: `docs/Assessment_Brief.pdf` (4 pages, 2 wireframe sheets) and `CLAUDE.md`. Where they disagree the brief wins; each conflict is listed in section 2.
 
 Toolchain checked on 2026-12-08: Flutter **3.50.2** stable, Dart **3.14.2**.

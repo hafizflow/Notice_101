@@ -29,7 +29,7 @@ were open.
 | S1 | Loading: skeleton visible for 5 s | **PASS** | `lib/features/notices/presentation/notices_screen.dart:92`, `lib/core/config/app_config.dart:10` |  |
 | S2 | Empty state | **PASS** | `lib/features/notices/presentation/notices_screen.dart:73`, `lib/core/debug/debug_switches.dart:19` | Via Force empty instead of commenting out code (PLAN A4). |
 | S3 | Error state + Retry, via internet off | **PASS** | `lib/features/notices/presentation/notices_screen.dart:84`, `lib/core/network/connectivity_interceptor.dart:9` |  |
-| S4 | All three states visually verified | **PARTIAL** | local only | Verified on rendered test screenshots; device screenshots are for Arif to take. |
+| S4 | All three states visually verified | **PARTIAL** | local only | Verified on rendered test screenshots; device screenshots are for Hafizur to take. |
 | D1 | 12 notices EN + BN, category/time/read flag | **PASS** | `assets/mock/notices.json:118` |  |
 | D2 | No random errors; debug switch fails next load/save once | **PASS** | `lib/core/debug/debug_switches.dart:38`, `lib/core/debug/debug_switches.dart:45` |  |
 | D3 | GET /notices | **PASS** | `lib/core/network/mock_api_adapter.dart:64` |  |
@@ -48,7 +48,7 @@ were open.
 | X2 | analyze clean, formatted | **PASS** | `.github/workflows/ci.yaml` | CI runs both. |
 | X3 | README: run, decisions, cuts, more time | **PASS** | `README.md:23`, `README.md:260` |  |
 | X4 | AI prompt log | **PASS** | `docs/AI_PROMPTS.md:11` |  |
-| X5 | Screenshots + 30 s recording | **FAIL** | `README.md` Screenshots section | Needs a real phone; placeholders are in the README. Arif's task. |
+| X5 | Screenshots + 30 s recording | **FAIL** | `README.md` Screenshots section | Needs a real phone; placeholders are in the README. Hafizur's task. |
 | X6 | Interview notes | **PASS** | `docs/INTERVIEW_NOTES.md` | `docs/INTERVIEW_NOTES.md` (not committed, by design). |
 | B1 | Category filter chips | **PASS** | `lib/features/notices/presentation/controllers/derived_providers.dart:37` |  |
 | B2 | Swipe read/unread with undo | **PASS** | `lib/features/notices/presentation/controllers/notices_controller.dart:80`, `lib/features/notices/presentation/notices_screen.dart:156`, `lib/features/notices/presentation/notice_actions.dart:107` | Uses the documented `/unread` contract extension. |
